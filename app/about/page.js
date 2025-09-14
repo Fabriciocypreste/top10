@@ -77,43 +77,66 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Nossa Missão */}
+        {/* Nosso Propósito */}
         <section className="mb-16">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">Nossa Missão</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Conectar pessoas aos melhores sabores de Vila Velha através de informações precisas e rankings confiáveis
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">🎯 O Propósito</h2>
+            <p className="text-gray-600 max-w-3xl mx-auto text-lg">
+              Nosso propósito é simples: <strong>indicar o que realmente é bom no iFood</strong>. 
+              Queremos criar uma comunidade de pessoas que amam comer bem e sabem reconhecer qualidade. 
+              Aqui você encontra avaliações reais, sinceras e sem enrolação.
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="bg-red-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <Target className="h-8 w-8 text-red-500" />
+          <div className="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl p-8">
+            <h3 className="text-2xl font-bold text-gray-800 mb-6 text-center">🍕🍰🥟 Vantagens para Você</h3>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="bg-white p-6 rounded-lg border border-red-100">
+                <div className="text-3xl mb-3">✔️</div>
+                <h4 className="font-bold text-gray-800 mb-2">Transparência Total</h4>
+                <p className="text-gray-600 text-sm">Só experiências de verdade, sem comentários comprados.</p>
               </div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">Transparência</h3>
-              <p className="text-gray-600">
-                Rankings baseados em dados reais do iFood, sem influência de pagamentos ou parcerias comerciais.
-              </p>
+              
+              <div className="bg-white p-6 rounded-lg border border-red-100">
+                <div className="text-3xl mb-3">💰</div>
+                <h4 className="font-bold text-gray-800 mb-2">Mais Economia</h4>
+                <p className="text-gray-600 text-sm">Evite gastar caro em pratos que não valem a pena.</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border border-red-100">
+                <div className="text-3xl mb-3">🎯</div>
+                <h4 className="font-bold text-gray-800 mb-2">Escolha com Confiança</h4>
+                <p className="text-gray-600 text-sm">Descubra os restaurantes que realmente entregam sabor e qualidade.</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border border-red-100">
+                <div className="text-3xl mb-3">🏆</div>
+                <h4 className="font-bold text-gray-800 mb-2">Top Recomendações</h4>
+                <p className="text-gray-600 text-sm">As melhores pizzas, tortas, coxinhas e muito mais, tudo testado e aprovado.</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border border-red-100">
+                <div className="text-3xl mb-3">👥</div>
+                <h4 className="font-bold text-gray-800 mb-2">Comunidade Food Lovers</h4>
+                <p className="text-gray-600 text-sm">Troque dicas, compartilhe opiniões e descubra novidades junto com a galera.</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border border-red-100">
+                <div className="text-3xl mb-3">❤️</div>
+                <h4 className="font-bold text-gray-800 mb-2">Valorizar o Que é Bom</h4>
+                <p className="text-gray-600 text-sm">Não é sobre falar mal — é sobre valorizar quem faz comida boa de verdade.</p>
+              </div>
             </div>
             
-            <div className="text-center">
-              <div className="bg-blue-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <Users className="h-8 w-8 text-blue-500" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">Comunidade</h3>
-              <p className="text-gray-600">
-                Valorizamos a opinião dos moradores de Vila Velha e criamos um espaço para compartilhar experiências.
+            <div className="text-center mt-8 p-6 bg-white rounded-lg border-2 border-red-200">
+              <h4 className="text-xl font-bold text-red-600 mb-3">👉 A Mensagem Final</h4>
+              <p className="text-gray-700 text-lg">
+                <strong>Se você já se decepcionou no iFood, aqui é o lugar certo para não passar raiva de novo.</strong>
               </p>
-            </div>
-            
-            <div className="text-center">
-              <div className="bg-green-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <Star className="h-8 w-8 text-green-500" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">Qualidade</h3>
-              <p className="text-gray-600">
-                Promovemos apenas estabelecimentos que realmente oferecem qualidade, sabor e bom atendimento.
+              <p className="text-gray-600 mt-2">
+                Esse site não é sobre falar mal — é sobre valorizar quem faz comida boa de verdade 
+                e ajudar você a ter experiências que valem cada pedido.
               </p>
             </div>
           </div>
