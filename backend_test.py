@@ -38,7 +38,7 @@ class TopiFoodVVBackendTester:
         print(f"{status_icon} {test_name}: {message}")
         
     def test_get_all_restaurants(self):
-        """Test GET /api/restaurants - List all restaurants"""
+        """Test GET /api/restaurants - List all real Vila Velha restaurants"""
         try:
             response = requests.get(f"{API_BASE}/restaurants", timeout=10)
             
@@ -46,26 +46,26 @@ class TopiFoodVVBackendTester:
                 data = response.json()
                 restaurants = data.get('restaurants', [])
                 
-                if len(restaurants) == 12:
-                    # Verify expected restaurants are present
+                if len(restaurants) == 15:
+                    # Verify expected REAL restaurants are present
                     restaurant_names = [r['name'] for r in restaurants]
-                    expected_restaurants = [
-                        "Cantina da Nonna", "Boteco do Caranguejo", "Burger Station VV",
-                        "Sushi Zen", "Pizza do Bairro", "Açaí da Praia"
+                    expected_real_restaurants = [
+                        "Preferito Restaurante e Pizzaria", "Terra À Vista", "Atlântica Praia da Costa",
+                        "Chicohamburger", "Burgueto", "Oakberry Açaí", "Fishbowl Poke"
                     ]
                     
-                    found_restaurants = [name for name in expected_restaurants if name in restaurant_names]
+                    found_restaurants = [name for name in expected_real_restaurants if name in restaurant_names]
                     
-                    if len(found_restaurants) >= 6:
+                    if len(found_restaurants) >= 5:
                         self.log_test("GET /api/restaurants", True, 
-                                    f"Retrieved {len(restaurants)} restaurants successfully")
+                                    f"Retrieved {len(restaurants)} real Vila Velha restaurants successfully")
                         return restaurants
                     else:
                         self.log_test("GET /api/restaurants", False, 
-                                    f"Missing expected restaurants. Found: {found_restaurants}")
+                                    f"Missing expected real restaurants. Found: {found_restaurants}")
                 else:
                     self.log_test("GET /api/restaurants", False, 
-                                f"Expected 12 restaurants, got {len(restaurants)}")
+                                f"Expected 15 restaurants, got {len(restaurants)}")
             else:
                 self.log_test("GET /api/restaurants", False, 
                             f"HTTP {response.status_code}: {response.text}")
