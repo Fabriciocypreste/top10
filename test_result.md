@@ -336,17 +336,19 @@ frontend:
 
 metadata:
   created_by: "testing_agent"
-  version: "1.0"
-  test_sequence: 1
+  version: "2.0"
+  test_sequence: 2
   run_ui: false
 
 test_plan:
   current_focus:
-    - "All backend API endpoints tested and working"
+    - "All expanded backend API endpoints tested and working with real Vila Velha restaurants"
+    - "New specialty rankings system fully functional"
+    - "Contact form integration working"
   stuck_tasks: []
   test_all: true
   test_priority: "high_first"
 
 agent_communication:
     - agent: "testing"
-      message: "Comprehensive backend testing completed successfully. All 13 API endpoints tested and working correctly. Fixed missing dependencies (autoprefixer, tailwindcss-animate) during testing. Backend API is fully functional with proper error handling, sorting, filtering, and data validation. Ready for production use."
+      message: "COMPREHENSIVE EXPANDED BACKEND TESTING COMPLETED SUCCESSFULLY. All 19 API endpoints tested and working correctly with REAL Vila Velha restaurants. System now includes: 15 real restaurants (Preferito, Terra À Vista, Atlântica, etc.), specialty rankings (Melhor Pizza, Melhor Hambúrguer, Melhor Moqueca), contact form functionality, expanded categories/subcategories. All core functionality, filtering, sorting, rankings, specialty rankings, and interaction endpoints are fully functional. Backend API is production-ready with real data."
