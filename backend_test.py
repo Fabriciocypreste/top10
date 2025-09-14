@@ -11,7 +11,7 @@ import os
 from typing import Dict, List, Any
 
 # Get base URL from environment
-BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://bestfoodvila.preview.emergentagent.com')
+BASE_URL = "http://localhost:3000"  # Using localhost for testing
 API_BASE = f"{BASE_URL}/api"
 
 class TopiFoodVVBackendTester:
