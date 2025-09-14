@@ -102,10 +102,10 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Teste completo do backend da plataforma 'Top iFood Vila Velha' - Sistema de ranking de restaurantes fictícios de Vila Velha, ES com 12 restaurantes fictícios e dados realistas. API endpoints para listar, filtrar, classificar e buscar restaurantes com dados mockados para demonstração."
+user_problem_statement: "Teste completo do backend expandido da plataforma 'Top iFood Vila Velha' - Sistema de ranking de restaurantes REAIS de Vila Velha, ES com 15 restaurantes reais baseados em pesquisa. API endpoints expandida para listar, filtrar, classificar, buscar restaurantes, rankings por especialidades, formulário de contato e dados reais para demonstração."
 
 backend:
-  - task: "GET /api/restaurants - List all restaurants"
+  - task: "GET /api/restaurants - List all 15 real Vila Velha restaurants"
     implemented: true
     working: true
     file: "app/api/[[...path]]/route.js"
@@ -115,7 +115,7 @@ backend:
     status_history:
         - working: true
           agent: "testing"
-          comment: "Retrieved 12 restaurants successfully with all expected data including Cantina da Nonna, Boteco do Caranguejo, Burger Station VV, etc."
+          comment: "Retrieved 15 real Vila Velha restaurants successfully including Preferito Restaurante e Pizzaria, Terra À Vista, Atlântica Praia da Costa, etc."
 
   - task: "GET /api/restaurants?category=Pizza - Filter by category"
     implemented: true
@@ -127,7 +127,7 @@ backend:
     status_history:
         - working: true
           agent: "testing"
-          comment: "Found 2 pizza restaurants: Cantina da Nonna and Pizza do Bairro. Filtering works correctly for both category and subcategories."
+          comment: "Found 4 pizza restaurants: Preferito Restaurante e Pizzaria, Restaurante e Pizzaria Delira, Vila Rusticana, La Bella Pizza. Filtering works correctly for both category and subcategories."
 
   - task: "GET /api/restaurants?sort=rating - Sort by rating"
     implemented: true
@@ -139,7 +139,7 @@ backend:
     status_history:
         - working: true
           agent: "testing"
-          comment: "Sorted correctly by rating (descending). Top rated: Boteco do Caranguejo (4.9⭐)"
+          comment: "Sorted correctly by rating (descending). Top rated: Preferito Restaurante e Pizzaria (4.8⭐)"
 
   - task: "GET /api/restaurants?sort=deliveryTime - Sort by delivery time"
     implemented: true
@@ -151,7 +151,7 @@ backend:
     status_history:
         - working: true
           agent: "testing"
-          comment: "Sorted correctly by delivery time (ascending). Fastest: Açaí da Praia (15-25 min)"
+          comment: "Sorted correctly by delivery time (ascending). Fastest: Oakberry Açaí (15-25 min)"
 
   - task: "GET /api/restaurants?sort=deliveryFee - Sort by delivery fee"
     implemented: true
@@ -163,7 +163,7 @@ backend:
     status_history:
         - working: true
           agent: "testing"
-          comment: "Sorted correctly by delivery fee (ascending). Cheapest: Pastelaria do Centro (R$ 1.99)"
+          comment: "Sorted correctly by delivery fee (ascending). Cheapest: Rick's Burger (R$ 2.50)"
 
   - task: "GET /api/restaurants?sort=orders - Sort by popularity"
     implemented: true
@@ -175,7 +175,7 @@ backend:
     status_history:
         - working: true
           agent: "testing"
-          comment: "Sorted correctly by total orders (descending). Most popular: Pizza do Bairro (5432 orders)"
+          comment: "Sorted correctly by total orders (descending). Most popular: Lanchonete do Zé (7654 orders)"
 
   - task: "GET /api/rankings - Get organized rankings"
     implemented: true
@@ -199,7 +199,7 @@ backend:
     status_history:
         - working: true
           agent: "testing"
-          comment: "Found Italian restaurants correctly: Cantina da Nonna. Category filtering works for rankings."
+          comment: "Found Italian restaurants correctly: Preferito Restaurante e Pizzaria, Pecorino Bar & Trattoria, Vila Rusticana. Category filtering works for rankings."
 
   - task: "GET /api/restaurants/[id] - Get restaurant details"
     implemented: true
@@ -213,7 +213,7 @@ backend:
           agent: "testing"
           comment: "Retrieved complete details for restaurants with all required fields: name, description, category, rating, deliveryTime, deliveryFee, address, phone, popularDishes"
 
-  - task: "GET /api/categories - List available categories"
+  - task: "GET /api/categories - List available categories and subcategories"
     implemented: true
     working: true
     file: "app/api/[[...path]]/route.js"
@@ -223,7 +223,67 @@ backend:
     status_history:
         - working: true
           agent: "testing"
-          comment: "Retrieved 12 categories successfully: Italiana, Frutos do Mar, Hamburgueria, Japonesa, Pizza, Açaí e Vitaminas, Churrascaria, Pastelaria, Sorveteria, Lanchonete, Mineira, Mexicana"
+          comment: "Retrieved 11 categories and 47 subcategories successfully including all real restaurant categories from Vila Velha"
+
+  - task: "GET /api/specialties - List all available specialties"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Retrieved 10 specialties: Melhor Pizza, Melhor Hambúrguer, Melhor Moqueca, Melhor Açaí, Melhor Coxinha, Melhor Empada, Melhor Sushi, Melhor Picanha, Melhor Batata Frita, Melhor Lasagna"
+
+  - task: "GET /api/specialty-rankings - Get all specialty rankings"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Retrieved specialty rankings successfully with proper categorization by specialties"
+
+  - task: "GET /api/specialty-rankings?specialty=Melhor Pizza - Get pizza specialty ranking"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Found 2 pizza specialists: Preferito Restaurante e Pizzaria, Restaurante e Pizzaria Delira"
+
+  - task: "GET /api/specialty-rankings?specialty=Melhor Hambúrguer - Get hamburger specialty ranking"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Found 1 hamburger specialist: Chicohamburger"
+
+  - task: "GET /api/specialty-rankings?specialty=Melhor Moqueca - Get moqueca specialty ranking"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Found 2 moqueca specialists: Atlântica Praia da Costa, Terra À Vista"
 
   - task: "POST /api/reviews - Create new review"
     implemented: true
@@ -236,6 +296,18 @@ backend:
         - working: true
           agent: "testing"
           comment: "Review created successfully with correct data validation and response structure"
+
+  - task: "POST /api/contact - Test contact form submission"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Contact form submitted successfully with proper validation and success message"
 
   - task: "Error handling for invalid endpoints and restaurant IDs"
     implemented: true
