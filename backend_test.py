@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
-Backend API Tests for Top iFood Vila Velha Platform
-Tests all restaurant ranking and filtering endpoints with realistic data
+Backend API Tests for Top iFood Vila Velha Platform - EXPANDED VERSION
+Tests all restaurant ranking, filtering, and specialty ranking endpoints with REAL Vila Velha restaurants
 """
 
 import requests
 import json
 import sys
+import os
 from typing import Dict, List, Any
 
-# Get base URL from environment - using localhost for testing
-BASE_URL = "http://localhost:3000"
+# Get base URL from environment
+BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://bestfoodvila.preview.emergentagent.com')
 API_BASE = f"{BASE_URL}/api"
 
 class TopiFoodVVBackendTester:
