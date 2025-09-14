@@ -646,13 +646,16 @@ export default function App() {
                 <h3 className="text-xl font-bold">Top iFood Vila Velha</h3>
               </div>
               <p className="text-gray-400 mb-4">
-                Seu guia definitivo para os melhores restaurantes de Vila Velha, ES. 
-                Rankings atualizados diariamente com base em dados reais.
+                O guia real do iFood em Vila Velha, ES. Recomendações honestas, sem maquiagem, 
+                baseadas em experiências reais para você não cair em ciladas.
               </p>
               <div className="flex items-center gap-2 text-gray-400 text-sm">
                 <MapPin className="h-4 w-4" />
                 <span>Vila Velha, Espírito Santo</span>
               </div>
+              <p className="text-gray-500 text-xs mt-2">
+                👉 Se você já se decepcionou no iFood, aqui é o lugar certo!
+              </p>
             </div>
             
             <div>
