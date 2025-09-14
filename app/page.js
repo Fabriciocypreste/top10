@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Star, Clock, DollarSign, Trophy, TrendingUp, Zap, Heart, Award, MapPin, Phone, ChevronLeft, ChevronRight, Quote, Users, BarChart3, ThumbsUp } from 'lucide-react';
+import { Star, Clock, DollarSign, Trophy, TrendingUp, Zap, Heart, Award, MapPin, Phone, ChevronLeft, ChevronRight, Quote, Users, BarChart3, ThumbsUp, Crown, Upload, Vote, Play } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import RankingVisual, { PodiumDisplay } from './components/RankingVisual';
+import { MobileActionButtons } from './components/MobileApp';
 
 export default function App() {
   const [rankings, setRankings] = useState({
@@ -18,123 +20,107 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
+  const [weeklyVotingResults, setWeeklyVotingResults] = useState({ pizza: 234, burger: 189 });
 
-  // Banners para o slide
+  // Banners atualizados com novo texto
   const banners = [
     {
       id: 1,
-      title: "🏆 Top 10 Melhores Restaurantes",
-      subtitle: "Rankings oficiais de Vila Velha, ES",
-      description: "Baseado em mais de 50.000 avaliações reais",
-      buttonText: "Ver Ranking",
+      title: "Aqui não tem fake review: só comida de verdade! 🍕🍔🍰",
+      subtitle: "Chega de cair em cilada!",
+      description: "Comparo expectativa x realidade e mostro os lugares que realmente valem cada pedido.",
+      buttonText: "👉 Ver o Ranking Agora",
       buttonLink: "/ranking",
       gradient: "from-red-600 to-orange-500",
+      icon: "🎯"
+    },
+    {
+      id: 2,
+      title: "As fotos enganam? A gente mostra a real! 📷",
+      subtitle: "Expectativa vs Realidade",
+      description: "Compare as fotos do iFood com como realmente chega na sua casa",
+      buttonText: "Ver Fotos Reais",
+      buttonLink: "/fotos-reais",
+      gradient: "from-green-500 to-teal-500",
+      icon: "📷"
+    },
+    {
+      id: 3,
+      title: "🏆 Oscar da Comida - Dezembro 2024",
+      subtitle: "Coxinha do Ano: Coxinha da Vovó",
+      description: "Premiação mensal dos melhores pratos de Vila Velha",
+      buttonText: "Ver Vencedores",
+      buttonLink: "/melhor-do-mes",
+      gradient: "from-yellow-500 to-amber-500",
       icon: "🏆"
     },
     {
-      id: 2,
-      title: "🍕 Melhor Pizza da Cidade",
-      subtitle: "Preferito lidera o ranking com 4.8⭐",
-      description: "Massas artesanais e ingredientes premium",
-      buttonText: "Ver Pizzarias",
-      buttonLink: "/specialty/Melhor Pizza",
-      gradient: "from-yellow-500 to-red-500",
-      icon: "🍕"
-    },
-    {
-      id: 3,
-      title: "🍔 Hambúrgueres Artesanais",
-      subtitle: "Chicohamburger e Burgueto no topo",
-      description: "Carnes premium e pães artesanais",
-      buttonText: "Ver Hamburgerias",
-      buttonLink: "/specialty/Melhor Hambúrguer", 
-      gradient: "from-orange-500 to-yellow-500",
-      icon: "🍔"
-    },
-    {
       id: 4,
-      title: "🍤 Moqueca Capixaba Autêntica",
-      subtitle: "Atlântica e Terra à Vista destacam-se",
-      description: "Tradição capixaba com frutos do mar frescos",
-      buttonText: "Ver Moqueca",
-      buttonLink: "/specialty/Melhor Moqueca",
-      gradient: "from-blue-500 to-teal-500",
-      icon: "🍤"
+      title: "🎮 Você é #TimePizza ou #TimeHambúrguer?",
+      subtitle: "Descubra seu perfil gastronômico",
+      description: "Quiz divertido com recomendações personalizadas",
+      buttonText: "Fazer Quiz",
+      buttonLink: "/quiz",
+      gradient: "from-purple-500 to-pink-500",
+      icon: "🎮"
     },
     {
       id: 5,
-      title: "🍇 Açaí Premium",
-      subtitle: "Oakberry lidera com açaí orgânico",
-      description: "Bowls saudáveis e ingredientes naturais",
-      buttonText: "Ver Açaí",
-      buttonLink: "/specialty/Melhor Açaí",
-      gradient: "from-purple-500 to-pink-500",
-      icon: "🍇"
+      title: "🚨 Maiores Fiascos de Vila Velha",
+      subtitle: "Modo Troll: Os que não prestam",
+      description: "Lista dos maiores arrependimentos gastronômicos",
+      buttonText: "Ver Fiascos",
+      buttonLink: "/modo-troll",
+      gradient: "from-gray-600 to-red-600",
+      icon: "🚨"
     }
   ];
 
-  // Depoimentos de usuários
-  const testimonials = [
+  // Depoimentos de "raiva do cliente"
+  const rageTestimonials = [
     {
       id: 1,
-      name: "Maria Silva",
-      avatar: "https://images.unsplash.com/photo-1494790108755-2616b0e95b1d?w=150&h=150&fit=crop&crop=face",
-      location: "Praia da Costa",
-      rating: 5,
-      text: "Descobri o Preferito através deste site e virou meu restaurante favorito! A pizza realmente merece o 1º lugar. Ingredientes frescos e massa perfeita. Já pedi mais de 20 vezes!",
-      restaurantMentioned: "Preferito Restaurante e Pizzaria",
-      date: "15 de Dezembro, 2024"
+      name: "Carlos M.",
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+      title: "A Pizza que Virou Frisbee",
+      story: "Cara, paguei R$ 65 numa pizza 'gourmet' que chegou mais dura que sola de sapato. Meu cachorro brincou com ela por 3 dias! 😂",
+      category: "Pizza",
+      rating: 1,
+      emoji: "😤",
+      date: "Dezembro 2024"
     },
     {
       id: 2,
-      name: "João Santos",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
-      location: "Centro",
-      rating: 5,
-      text: "O ranking está certíssimo! A moqueca da Atlântica é realmente sensacional. Melhor moqueca que já comi na vida. O site me ajudou a encontrar esse tesouro!",
-      restaurantMentioned: "Atlântica Praia da Costa",
-      date: "12 de Dezembro, 2024"
+      name: "Fernanda S.",
+      avatar: "https://images.unsplash.com/photo-1494790108755-2616b0e95b1d?w=150&h=150&fit=crop&crop=face",
+      title: "O Hambúrguer Fantasma",
+      story: "Pedi um X-Tudo e veio só o X. Fiquei 10 minutos procurando a carne igual Where's Wally! 🔍",
+      category: "Hambúrguer",
+      rating: 1.5,
+      emoji: "🤯",
+      date: "Dezembro 2024"
     },
     {
       id: 3,
-      name: "Ana Carolina",
-      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-      location: "Glória",
-      rating: 5,
-      text: "Uso este site toda semana para decidir onde pedir. O Burgueto que descobri aqui virou vício! Hambúrguer artesanal de verdade. Rankings super confiáveis!",
-      restaurantMentioned: "Burgueto",
-      date: "10 de Dezembro, 2024"
-    },
-    {
-      id: 4,
-      name: "Pedro Oliveira",
+      name: "Ricardo L.",
       avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
-      location: "Paul",
-      rating: 5,
-      text: "A Coxinha da Vovó que encontrei aqui é perfeita! Realmente a melhor coxinha de Vila Velha. Site indispensável para quem quer comer bem!",
-      restaurantMentioned: "Coxinha da Vovó",
-      date: "8 de Dezembro, 2024"
-    },
-    {
-      id: 5,
-      name: "Fernanda Lima",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
-      location: "Itapoã",
-      rating: 5,
-      text: "O Terra à Vista que descobri pelo site superou todas as expectativas! Picanha no ponto e ambiente incrível. Rankings muito precisos!",
-      restaurantMentioned: "Terra À Vista",
-      date: "5 de Dezembro, 2024"
+      title: "A Marmita do Polo Norte",
+      story: "A marmita chegou tão gelada que formou geada no arroz. Pensei que tinha pedido sorvete! ❄️",
+      category: "Marmita",
+      rating: 2,
+      emoji: "🧊",
+      date: "Novembro 2024"
     }
   ];
 
-  // Estatísticas interessantes
-  const stats = [
-    { icon: "🏪", number: "15+", label: "Restaurantes Avaliados" },
-    { icon: "⭐", number: "50K+", label: "Avaliações Analisadas" },
-    { icon: "📍", number: "10+", label: "Bairros Cobertos" },
-    { icon: "🏆", number: "10", label: "Especialidades" },
-    { icon: "👥", number: "1000+", label: "Usuários Mensais" },
-    { icon: "📊", number: "95%", label: "Precisão dos Rankings" }
+  // Estatísticas divertidas
+  const funStats = [
+    { icon: "😤", number: "500+", label: "Decepções Evitadas" },
+    { icon: "💸", number: "R$ 50K", label: "Economia dos Usuários" },
+    { icon: "🤤", number: "98%", label: "Taxa de Satisfação" },
+    { icon: "📷", number: "200+", label: "Fotos Reais" },
+    { icon: "🏆", number: "15", label: "Campeões Descobertos" },
+    { icon: "🚨", number: "12", label: "Ciladas Identificadas" }
   ];
 
   useEffect(() => {
@@ -147,19 +133,19 @@ export default function App() {
   useEffect(() => {
     const bannerInterval = setInterval(() => {
       setCurrentBannerIndex((prev) => (prev + 1) % banners.length);
-    }, 5000);
+    }, 6000);
     
     return () => clearInterval(bannerInterval);
   }, [banners.length]);
 
-  // Auto-slide para depoimentos
+  // Auto-slide para depoimentos de raiva
   useEffect(() => {
     const testimonialInterval = setInterval(() => {
-      setCurrentTestimonialIndex((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
+      setCurrentTestimonialIndex((prev) => (prev + 1) % rageTestimonials.length);
+    }, 4000);
     
     return () => clearInterval(testimonialInterval);
-  }, [testimonials.length]);
+  }, [rageTestimonials.length]);
 
   const fetchCategories = async () => {
     try {
@@ -206,14 +192,14 @@ export default function App() {
   };
 
   const nextTestimonial = () => {
-    setCurrentTestimonialIndex((prev) => (prev + 1) % testimonials.length);
+    setCurrentTestimonialIndex((prev) => (prev + 1) % rageTestimonials.length);
   };
 
   const prevTestimonial = () => {
-    setCurrentTestimonialIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setCurrentTestimonialIndex((prev) => (prev - 1 + rageTestimonials.length) % rageTestimonials.length);
   };
 
-  const RestaurantCard = ({ restaurant, rank, icon, badgeColor = "bg-blue-500" }) => (
+  const RestaurantCard = ({ restaurant, rank, icon, badgeColor = "bg-blue-500", showPrice = true }) => (
     <Link href={`/restaurant/${restaurant.id}`}>
       <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden">
         <div className="relative h-48">
@@ -223,18 +209,33 @@ export default function App() {
             fill
             className="object-cover"
           />
-          <div className={`absolute top-3 left-3 ${badgeColor} text-white px-3 py-1 rounded-full flex items-center gap-1 text-sm font-semibold`}>
-            {icon}
-            #{rank}
+          <div className="absolute top-3 left-3">
+            <RankingVisual position={rank} size="badge" />
           </div>
           <div className="absolute top-3 right-3 bg-white bg-opacity-90 px-2 py-1 rounded-full flex items-center gap-1">
             <Star className="h-4 w-4 text-yellow-400 fill-current" />
             <span className="text-sm font-semibold">{restaurant.rating}</span>
           </div>
+          {showPrice && restaurant.averagePrice && (
+            <div className="absolute bottom-3 left-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+              R$ {restaurant.averagePrice.toFixed(2)}
+            </div>
+          )}
         </div>
         
         <div className="p-4">
-          <h3 className="font-bold text-lg text-gray-800 mb-1 truncate">{restaurant.name}</h3>
+          <div className="flex justify-between items-start mb-2">
+            <h3 className="font-bold text-lg text-gray-800 flex-1 pr-2 truncate">{restaurant.name}</h3>
+            {restaurant.valeAPena && (
+              <div className="text-xs">
+                <span className="text-green-600 font-bold">{restaurant.valeAPena.sim}</span>
+                <span className="text-gray-400">/</span>
+                <span className="text-red-600">{restaurant.valeAPena.nao}</span>
+                <div className="text-xs text-gray-500">vale a pena?</div>
+              </div>
+            )}
+          </div>
+          
           <p className="text-gray-600 text-sm mb-3 line-clamp-2">{restaurant.description}</p>
           
           <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
@@ -248,13 +249,38 @@ export default function App() {
             </div>
           </div>
           
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center mb-3">
             <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
               {restaurant.category}
             </span>
             <span className="text-xs text-gray-500">
               {restaurant.reviewCount} avaliações
             </span>
+          </div>
+
+          {/* Emoji Score */}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1">
+              <span className="text-lg">
+                {restaurant.rating >= 4.5 ? '🤤' : 
+                 restaurant.rating >= 3.5 ? '😋' : 
+                 restaurant.rating >= 2.5 ? '😐' : '🤮'}
+              </span>
+              <span className="text-xs text-gray-600">
+                {restaurant.rating >= 4.5 ? 'Excelente' : 
+                 restaurant.rating >= 3.5 ? 'Bom' : 
+                 restaurant.rating >= 2.5 ? 'Sem Graça' : 'Decepção'}
+              </span>
+            </div>
+            
+            <div className="flex gap-1">
+              <button className="bg-green-100 text-green-600 px-2 py-1 rounded text-xs font-bold">
+                👍 Vale
+              </button>
+              <button className="bg-red-100 text-red-600 px-2 py-1 rounded text-xs font-bold">
+                👎 Não
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -263,6 +289,7 @@ export default function App() {
 
   const RankingSection = ({ title, restaurants, icon, badgeColor, description }) => (
     <section className="mb-12">
+      {/* Section Header */}
       <div className="flex items-center gap-3 mb-6">
         <div className={`${badgeColor} p-3 rounded-xl text-white`}>
           {icon}
@@ -272,6 +299,11 @@ export default function App() {
           <p className="text-gray-600">{description}</p>
         </div>
       </div>
+      
+      {/* Podium for top 3 */}
+      {restaurants.length >= 3 && (
+        <PodiumDisplay restaurants={restaurants} />
+      )}
       
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -307,6 +339,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* Mobile Action Buttons */}
+      <MobileActionButtons />
+
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="container mx-auto px-4 py-4">
@@ -317,19 +352,15 @@ export default function App() {
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-gray-800">Top iFood Vila Velha</h1>
-                <p className="text-gray-600 text-sm">Os melhores restaurantes da cidade</p>
+                <p className="text-gray-600 text-sm">O Guia Real - Sem Fake Review</p>
               </div>
             </div>
-            <nav className="hidden md:flex items-center gap-6">
+            <nav className="hidden lg:flex items-center gap-4 text-sm">
               <Link href="/restaurants" className="text-gray-600 hover:text-gray-800">🍽️ Restaurantes</Link>
-              <Link href="/specialties" className="text-gray-600 hover:text-gray-800">🏆 Especialidades</Link>
-              <Link href="/bairros" className="text-gray-600 hover:text-gray-800">🗺️ Bairros</Link>
-              <Link href="/ranking" className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">📊 Top 10</Link>
               <Link href="/fotos-reais" className="text-gray-600 hover:text-gray-800">📷 Fotos Reais</Link>
-              <Link href="/blog" className="text-gray-600 hover:text-gray-800">📰 Blog</Link>
-              <Link href="/como-funciona" className="text-gray-600 hover:text-gray-800">🔍 Como Funciona</Link>
-              <Link href="/minha-jornada" className="text-gray-600 hover:text-gray-800">❤️ Jornada</Link>
-              <Link href="/contact" className="text-gray-600 hover:text-gray-800">📞 Contato</Link>
+              <Link href="/quiz" className="text-gray-600 hover:text-gray-800">🎮 Quiz</Link>
+              <Link href="/ranking" className="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition-colors">🏆 Top 10</Link>
+              <Link href="/modo-troll" className="text-gray-600 hover:text-gray-800">🚨 Fiascos</Link>
             </nav>
           </div>
         </div>
@@ -343,16 +374,15 @@ export default function App() {
             <div key={banner.id} className={`min-w-full bg-gradient-to-r ${banner.gradient} text-white py-20 flex-shrink-0`}>
               <div className="container mx-auto px-4 relative z-10">
                 <div className="text-center max-w-4xl mx-auto">
-                  <div className="text-8xl mb-6 animate-bounce">{banner.icon}</div>
-                  <h2 className="text-5xl font-bold mb-4">{banner.title}</h2>
-                  <h3 className="text-2xl mb-4 text-white/90">{banner.subtitle}</h3>
-                  <p className="text-xl mb-8 text-white/80">{banner.description}</p>
+                  <div className="text-8xl mb-6 animate-pulse">{banner.icon}</div>
+                  <h2 className="text-4xl md:text-5xl font-bold mb-4">{banner.title}</h2>
+                  <h3 className="text-xl md:text-2xl mb-4 text-white/90">{banner.subtitle}</h3>
+                  <p className="text-lg md:text-xl mb-8 text-white/80">{banner.description}</p>
                   <Link 
                     href={banner.buttonLink}
-                    className="inline-flex items-center gap-3 bg-white text-gray-900 hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-colors"
+                    className="inline-flex items-center gap-3 bg-white text-gray-900 hover:bg-gray-100 px-6 md:px-8 py-3 md:py-4 rounded-lg font-bold text-lg transition-colors"
                   >
                     {banner.buttonText}
-                    <TrendingUp className="h-6 w-6" />
                   </Link>
                 </div>
               </div>
@@ -388,65 +418,92 @@ export default function App() {
         </div>
       </section>
 
-      {/* Authenticity Section */}
-      <section className="bg-gradient-to-r from-indigo-50 to-purple-50 py-12">
+      {/* Quick Actions Mobile-Style */}
+      <section className="bg-white py-6 shadow-sm">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="text-5xl mb-4">🍴</div>
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">
-              O Guia Real do iFood Vila Velha
-            </h2>
-            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              Cansado de se decepcionar com avaliações falsas? <strong>Aqui você encontra a verdade sobre a comida.</strong> 
-              Recomendações honestas, sem maquiagem, baseadas em experiências reais de quem já passou pela frustração 
-              de pagar caro em algo que não vale a pena.
-            </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <Link href="/fotos-reais" className="bg-green-50 hover:bg-green-100 p-4 rounded-xl text-center transition-colors">
+              <div className="text-3xl mb-2">📷</div>
+              <div className="font-bold text-sm text-green-700">Fotos Reais</div>
+              <div className="text-xs text-gray-600">Expectativa vs Realidade</div>
+            </Link>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-              <div className="bg-white p-6 rounded-lg shadow-sm border border-purple-100">
-                <div className="text-3xl mb-3">✔️</div>
-                <h3 className="font-bold mb-2">Sem Ciladas</h3>
-                <p className="text-gray-600 text-sm">Evite gastar dinheiro em pratos que não valem a pena</p>
-              </div>
-              
-              <div className="bg-white p-6 rounded-lg shadow-sm border border-purple-100">
-                <div className="text-3xl mb-3">👥</div>
-                <h3 className="font-bold mb-2">Comunidade Real</h3>
-                <p className="text-gray-600 text-sm">Avaliações de pessoas como você, que amam comer bem</p>
-              </div>
-              
-              <div className="bg-white p-6 rounded-lg shadow-sm border border-purple-100">
-                <div className="text-3xl mb-3">🏆</div>
-                <h3 className="font-bold mb-2">Só o Que É Bom</h3>
-                <p className="text-gray-600 text-sm">Valorizamos quem faz comida boa de verdade</p>
-              </div>
-            </div>
+            <Link href="/quiz" className="bg-purple-50 hover:bg-purple-100 p-4 rounded-xl text-center transition-colors">
+              <div className="text-3xl mb-2">🎮</div>
+              <div className="font-bold text-sm text-purple-700">Teste Paladar</div>
+              <div className="text-xs text-gray-600">Descubra seu perfil</div>
+            </Link>
             
-            <div className="mt-8 p-4 bg-white rounded-lg border-2 border-indigo-200">
-              <p className="text-indigo-600 font-semibold">
-                👉 Se você já se decepcionou no iFood, aqui é o lugar certo para não passar raiva de novo!
-              </p>
-            </div>
+            <Link href="/melhor-do-mes" className="bg-yellow-50 hover:bg-yellow-100 p-4 rounded-xl text-center transition-colors">
+              <div className="text-3xl mb-2">🏆</div>
+              <div className="font-bold text-sm text-yellow-700">Oscar da Comida</div>
+              <div className="text-xs text-gray-600">Melhores do mês</div>
+            </Link>
+            
+            <Link href="/modo-troll" className="bg-red-50 hover:bg-red-100 p-4 rounded-xl text-center transition-colors">
+              <div className="text-3xl mb-2">🚨</div>
+              <div className="font-bold text-sm text-red-700">Maiores Fiascos</div>
+              <div className="text-xs text-gray-600">Evite decepções</div>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="bg-white py-12">
+      {/* Stats Section - Divertida */}
+      <section className="bg-gradient-to-r from-red-50 to-orange-50 py-12">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">📊 Nossos Números</h2>
-            <p className="text-gray-600">Dados que comprovam nossa credibilidade</p>
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">🎉 Nosso Impacto Real</h2>
+            <p className="text-gray-600">Números que mostram como estamos mudando o jogo em Vila Velha</p>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center p-6 bg-gradient-to-br from-red-50 to-orange-50 rounded-xl border border-red-100">
+            {funStats.map((stat, index) => (
+              <div key={index} className="text-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
                 <div className="text-4xl mb-3">{stat.icon}</div>
-                <div className="text-3xl font-bold text-red-600 mb-2">{stat.number}</div>
-                <p className="text-sm text-gray-600 font-medium">{stat.label}</p>
+                <div className="text-2xl md:text-3xl font-bold text-red-600 mb-2">{stat.number}</div>
+                <p className="text-xs md:text-sm text-gray-600 font-medium">{stat.label}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Votação da Semana */}
+      <section className="bg-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">🗳️ Votação da Semana</h2>
+            <p className="text-gray-600">Pizza vs Hambúrguer - O que reina em Vila Velha?</p>
+          </div>
+          
+          <div className="max-w-2xl mx-auto">
+            <div className="bg-gradient-to-r from-red-50 to-yellow-50 rounded-xl p-6 border border-red-100">
+              <div className="grid grid-cols-2 gap-6">
+                <button className="bg-white hover:bg-red-50 p-6 rounded-xl text-center transition-colors border-2 border-red-200">
+                  <div className="text-6xl mb-3">🍕</div>
+                  <h3 className="font-bold text-lg text-gray-800">#TeamPizza</h3>
+                  <div className="text-2xl font-bold text-red-500 mt-2">{weeklyVotingResults.pizza}</div>
+                  <div className="text-sm text-gray-600">votos</div>
+                </button>
+                
+                <button className="bg-white hover:bg-yellow-50 p-6 rounded-xl text-center transition-colors border-2 border-yellow-200">
+                  <div className="text-6xl mb-3">🍔</div>
+                  <h3 className="font-bold text-lg text-gray-800">#TeamBurger</h3>
+                  <div className="text-2xl font-bold text-yellow-500 mt-2">{weeklyVotingResults.burger}</div>
+                  <div className="text-sm text-gray-600">votos</div>
+                </button>
+              </div>
+              
+              <div className="text-center mt-6">
+                <Link 
+                  href="/quiz"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-red-500 to-yellow-500 text-white px-6 py-3 rounded-lg font-bold transition-colors"
+                >
+                  🎯 Descobrir Meu Perfil
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -455,7 +512,7 @@ export default function App() {
       <section className="bg-gray-100 py-6">
         <div className="container mx-auto px-4">
           <div className="flex items-center gap-4 overflow-x-auto pb-2">
-            <span className="text-gray-700 font-medium whitespace-nowrap">🍽️ Filtrar por:</span>
+            <span className="text-gray-700 font-medium whitespace-nowrap">🍽️ Categorias:</span>
             {categories.map((category) => (
               <button
                 key={category}
@@ -474,39 +531,42 @@ export default function App() {
         </div>
       </section>
 
-      {/* Specialty Rankings Section */}
+      {/* Specialty Rankings com Ícones Divertidos */}
       <section className="bg-white py-12">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">🏆 Rankings por Especialidade</h2>
-            <p className="text-gray-600">Encontre os melhores de cada categoria</p>
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">🏆 Rankings Especiais</h2>
+            <p className="text-gray-600">Encontre os campeões de cada categoria</p>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {specialtyRankings.slice(0, 10).map((specialty, index) => {
               const icons = {
-                'Melhor Pizza': '🍕',
-                'Melhor Hambúrguer': '🍔',
-                'Melhor Moqueca': '🍤',
-                'Melhor Açaí': '🍇',
-                'Melhor Coxinha': '🥟',
-                'Melhor Empada': '🥧',
-                'Melhor Sushi': '🍣',
-                'Melhor Picanha': '🥩',
-                'Melhor Batata Frita': '🍟',
-                'Melhor Lasagna': '🍝'
+                'Melhor Pizza': { emoji: '🍕', color: 'from-red-500 to-orange-500' },
+                'Melhor Hambúrguer': { emoji: '🍔', color: 'from-yellow-500 to-red-500' },
+                'Melhor Moqueca': { emoji: '🍤', color: 'from-blue-500 to-teal-500' },
+                'Melhor Açaí': { emoji: '🍇', color: 'from-purple-500 to-pink-500' },
+                'Melhor Coxinha': { emoji: '🥟', color: 'from-yellow-500 to-orange-500' },
+                'Melhor Empada': { emoji: '🥧', color: 'from-amber-500 to-yellow-500' },
+                'Melhor Sushi': { emoji: '🍣', color: 'from-green-500 to-teal-500' },
+                'Melhor Picanha': { emoji: '🥩', color: 'from-red-600 to-red-800' },
+                'Melhor Batata Frita': { emoji: '🍟', color: 'from-yellow-400 to-orange-400' },
+                'Melhor Lasagna': { emoji: '🍝', color: 'from-green-600 to-red-600' }
               };
+              
+              const iconData = icons[specialty] || { emoji: '🏆', color: 'from-gray-500 to-gray-700' };
               
               return (
                 <Link
                   key={specialty}
                   href={`/specialty/${encodeURIComponent(specialty)}`}
-                  className="bg-gradient-to-br from-red-50 to-orange-50 border border-red-100 rounded-xl p-4 text-center hover:shadow-lg transition-all duration-300 hover:scale-105 group"
+                  className={`bg-gradient-to-br ${iconData.color} text-white rounded-xl p-4 text-center hover:shadow-lg transition-all duration-300 hover:scale-105 group`}
                 >
-                  <div className="text-4xl mb-3 group-hover:scale-110 transition-transform duration-300">
-                    {icons[specialty] || '🏆'}
+                  <div className="text-4xl mb-3 group-hover:animate-bounce">
+                    {iconData.emoji}
                   </div>
-                  <h3 className="font-semibold text-gray-800 text-sm">{specialty}</h3>
+                  <h3 className="font-semibold text-sm">{specialty}</h3>
+                  <div className="text-xs mt-1 opacity-90">Campeão</div>
                 </Link>
               );
             })}
@@ -531,7 +591,7 @@ export default function App() {
           restaurants={rankings.topRated}
           icon={<Trophy className="h-6 w-6" />}
           badgeColor="bg-yellow-500"
-          description="Os restaurantes com as melhores avaliações dos clientes"
+          description="Os restaurantes que realmente entregam qualidade"
         />
 
         <RankingSection
@@ -539,7 +599,7 @@ export default function App() {
           restaurants={rankings.fastestDelivery}
           icon={<Zap className="h-6 w-6" />}
           badgeColor="bg-green-500"
-          description="Para quando você tem pressa e quer qualidade"
+          description="Para quando a fome não pode esperar"
         />
 
         <RankingSection
@@ -547,24 +607,16 @@ export default function App() {
           restaurants={rankings.bestValue}
           icon={<DollarSign className="h-6 w-6" />}
           badgeColor="bg-blue-500"
-          description="Deliciosos e com entregas mais baratas"
-        />
-
-        <RankingSection
-          title="❤️ Mais Populares"
-          restaurants={rankings.mostPopular}
-          icon={<Heart className="h-6 w-6" />}
-          badgeColor="bg-purple-500"
-          description="Os favoritos de Vila Velha com mais pedidos"
+          description="Qualidade sem quebrar o orçamento"
         />
       </main>
 
-      {/* Testimonials Section */}
-      <section className="bg-gradient-to-r from-blue-50 to-indigo-50 py-16">
+      {/* Depoimentos de "Raiva do Cliente" */}
+      <section className="bg-gradient-to-r from-orange-50 to-red-50 py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">💬 O Que Nossos Usuários Dizem</h2>
-            <p className="text-gray-600">Depoimentos reais de quem usa nossos rankings</p>
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">😤 Raiva do Cliente</h2>
+            <p className="text-gray-600">Histórias reais de decepções gastronômicas (para você não passar pela mesma)</p>
           </div>
 
           <div className="relative max-w-4xl mx-auto">
@@ -573,9 +625,9 @@ export default function App() {
                 className="flex transition-transform duration-500 ease-in-out"
                 style={{ transform: `translateX(-${currentTestimonialIndex * 100}%)` }}
               >
-                {testimonials.map((testimonial) => (
+                {rageTestimonials.map((testimonial) => (
                   <div key={testimonial.id} className="min-w-full flex-shrink-0">
-                    <div className="bg-white rounded-xl shadow-lg p-8 mx-4">
+                    <div className="bg-white rounded-xl shadow-lg p-8 mx-4 border-2 border-orange-200">
                       <div className="flex items-center gap-4 mb-6">
                         <div className="relative w-16 h-16 rounded-full overflow-hidden">
                           <Image
@@ -586,29 +638,29 @@ export default function App() {
                           />
                         </div>
                         <div>
-                          <h4 className="font-bold text-gray-800">{testimonial.name}</h4>
-                          <p className="text-gray-600 text-sm flex items-center gap-1">
-                            <MapPin className="h-4 w-4" />
-                            {testimonial.location}
-                          </p>
+                          <h4 className="font-bold text-gray-800 flex items-center gap-2">
+                            {testimonial.name}
+                            <span className="text-2xl">{testimonial.emoji}</span>
+                          </h4>
+                          <p className="text-gray-600 text-sm">{testimonial.title}</p>
                           <div className="flex items-center gap-1 mt-1">
-                            {[...Array(testimonial.rating)].map((_, i) => (
-                              <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
+                            {[...Array(5)].map((_, i) => (
+                              <Star key={i} className={`h-4 w-4 ${i < testimonial.rating ? 'text-yellow-400 fill-current' : 'text-gray-300'}`} />
                             ))}
                           </div>
                         </div>
                       </div>
                       
                       <div className="relative">
-                        <Quote className="h-8 w-8 text-blue-200 absolute -top-2 -left-2" />
+                        <Quote className="h-8 w-8 text-orange-200 absolute -top-2 -left-2" />
                         <p className="text-gray-700 leading-relaxed text-lg italic mb-4 pl-6">
-                          "{testimonial.text}"
+                          "{testimonial.story}"
                         </p>
                       </div>
                       
-                      <div className="border-t pt-4 mt-4">
-                        <p className="text-sm text-blue-600 font-medium">
-                          🏪 Sobre: {testimonial.restaurantMentioned}
+                      <div className="border-t pt-4 mt-4 bg-orange-50 rounded-lg p-3">
+                        <p className="text-sm text-orange-600 font-medium">
+                          🏪 Categoria: {testimonial.category}
                         </p>
                         <p className="text-xs text-gray-500 mt-1">{testimonial.date}</p>
                       </div>
@@ -631,49 +683,63 @@ export default function App() {
             >
               <ChevronRight className="h-6 w-6 text-gray-600" />
             </button>
+          </div>
+        </div>
+      </section>
 
-            {/* Testimonial Indicators */}
-            <div className="flex justify-center gap-2 mt-8">
-              {testimonials.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentTestimonialIndex(index)}
-                  className={`w-3 h-3 rounded-full transition-colors ${
-                    index === currentTestimonialIndex ? 'bg-blue-500' : 'bg-gray-300'
-                  }`}
-                />
-              ))}
+      {/* Upload de Fotos Section */}
+      <section className="bg-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">📸 Mostre a Real!</h2>
+            <p className="text-gray-600">Envie fotos dos seus pedidos e ajude outros consumidores</p>
+          </div>
+          
+          <div className="max-w-2xl mx-auto bg-gradient-to-r from-blue-50 to-green-50 rounded-xl p-8 text-center">
+            <div className="text-6xl mb-4">📱</div>
+            <h3 className="text-2xl font-bold text-gray-800 mb-4">Vire um Colaborador!</h3>
+            <p className="text-gray-600 mb-6">
+              Tire uma foto do seu pedido e mostre como realmente chegou. 
+              Sua experiência pode ajudar milhares de pessoas!
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button className="bg-gradient-to-r from-blue-500 to-green-500 text-white px-6 py-3 rounded-lg font-bold flex items-center gap-2">
+                <Upload className="h-5 w-5" />
+                Enviar Foto Real
+              </button>
+              <Link 
+                href="/fotos-reais"
+                className="border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white px-6 py-3 rounded-lg font-bold transition-colors"
+              >
+                Ver Fotos da Galera
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="bg-red-500 text-white py-16">
+      {/* Final CTA */}
+      <section className="bg-gradient-to-r from-red-600 to-orange-600 text-white py-16">
         <div className="container mx-auto px-4 text-center">
-          <div className="text-6xl mb-6">🚀</div>
-          <h2 className="text-3xl font-bold mb-4">Não encontrou o que procurava?</h2>
-          <p className="text-xl mb-8 text-red-100">
-            Explore nossa lista completa de restaurantes ou sugira um novo estabelecimento
+          <div className="text-6xl mb-6 animate-bounce">🚀</div>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Quer evitar decepções e descobrir só o que realmente vale a pena?
+          </h2>
+          <p className="text-lg md:text-xl mb-8 text-red-100 max-w-3xl mx-auto">
+            Junte-se à comunidade que está mudando o jogo do delivery em Vila Velha
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               href="/ranking"
-              className="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-gray-900 px-8 py-3 rounded-lg font-semibold transition-colors"
+              className="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-gray-900 px-8 py-4 rounded-lg font-bold text-lg transition-colors"
             >
-              🏆 Ver Top 10 Completo
+              👉 Explorar os Melhores Lugares
             </Link>
             <Link 
-              href="/restaurants"
-              className="inline-flex items-center gap-2 bg-white text-red-500 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold transition-colors"
+              href="/quiz"
+              className="inline-flex items-center gap-2 border-2 border-white text-white hover:bg-white hover:text-red-600 px-8 py-4 rounded-lg font-bold text-lg transition-colors"
             >
-              🍽️ Ver Todos os Restaurantes
-            </Link>
-            <Link 
-              href="/contact"
-              className="inline-flex items-center gap-2 border-2 border-white text-white hover:bg-white hover:text-red-500 px-8 py-3 rounded-lg font-semibold transition-colors"
-            >
-              💬 Sugerir Restaurante
+              🎮 Fazer Quiz do Paladar
             </Link>
           </div>
         </div>
@@ -706,38 +772,33 @@ export default function App() {
             <div>
               <h4 className="font-semibold mb-4">🏆 Rankings</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><Link href="/ranking" className="hover:text-white">Top 10 Oficial</Link></li>
-                <li><Link href="/ranking" className="hover:text-white">Entrega Mais Rápida</Link></li>
-                <li><Link href="/ranking" className="hover:text-white">Melhor Custo-Benefício</Link></li>
-                <li><Link href="/ranking" className="hover:text-white">Mais Populares</Link></li>
+                <li><Link href="/ranking" className="hover:text-white">👑 Top 10 Oficial</Link></li>
+                <li><Link href="/fotos-reais" className="hover:text-white">📷 Fotos Reais</Link></li>
+                <li><Link href="/melhor-do-mes" className="hover:text-white">🏆 Melhor do Mês</Link></li>
+                <li><Link href="/modo-troll" className="hover:text-white">🚨 Maiores Fiascos</Link></li>
               </ul>
             </div>
             
             <div>
-              <h4 className="font-semibold mb-4">🍽️ Especialidades</h4>
+              <h4 className="font-semibold mb-4">🎮 Interativo</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><Link href="/specialty/Melhor Pizza" className="hover:text-white">🍕 Melhor Pizza</Link></li>
-                <li><Link href="/specialty/Melhor Hambúrguer" className="hover:text-white">🍔 Melhor Hambúrguer</Link></li>
-                <li><Link href="/specialty/Melhor Moqueca" className="hover:text-white">🍤 Melhor Moqueca</Link></li>
-                <li><Link href="/specialty/Melhor Açaí" className="hover:text-white">🍇 Melhor Açaí</Link></li>
+                <li><Link href="/quiz" className="hover:text-white">🎯 Quiz do Paladar</Link></li>
+                <li><Link href="/votacao" className="hover:text-white">🗳️ Votação da Semana</Link></li>
+                <li><Link href="/upload-foto" className="hover:text-white">📸 Enviar Foto</Link></li>
+                <li><Link href="/gamificacao" className="hover:text-white">🎖️ Ranking de Pontos</Link></li>
               </ul>
             </div>
             
             <div>
               <h4 className="font-semibold mb-4">📞 Contato</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><Link href="/about" className="hover:text-white">Quem Somos</Link></li>
-                <li><Link href="/contact" className="hover:text-white">Fale Conosco</Link></li>
-                <li>
-                  <div className="flex items-center gap-2">
-                    <Phone className="h-4 w-4" />
-                    <span>(27) 3000-0000</span>
-                  </div>
-                </li>
-                <li className="text-sm text-gray-500 mt-4">
-                  📊 +1000 usuários mensais<br/>
-                  ⭐ 95% de precisão nos rankings<br/>
-                  🚀 Atualizado diariamente
+                <li><Link href="/minha-jornada" className="hover:text-white">❤️ Minha História</Link></li>
+                <li><Link href="/como-funciona" className="hover:text-white">🔍 Como Funciona</Link></li>
+                <li><Link href="/contact" className="hover:text-white">💬 Fale Conosco</Link></li>
+                <li className="text-xs text-gray-500 mt-4">
+                  💪 Mudando o jogo do delivery<br/>
+                  🎯 95% de precisão nos rankings<br/>
+                  🤝 Feito por consumidor, para consumidor
                 </li>
               </ul>
             </div>
@@ -745,7 +806,7 @@ export default function App() {
           
           <div className="border-t border-gray-700 pt-6 mt-8 text-center text-gray-400 text-sm">
             <p>&copy; 2024 Top iFood Vila Velha. Todos os direitos reservados.</p>
-            <p className="mt-2">📍 Baseado em dados reais do iFood • 📊 Atualizado diariamente • ⭐ Rankings imparciais</p>
+            <p className="mt-2">🎯 Baseado em experiências reais • 📊 Sem fake review • ⭐ Rankings honestos</p>
           </div>
         </div>
       </footer>
