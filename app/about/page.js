@@ -32,33 +32,32 @@ export default function AboutPage() {
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-red-600 to-orange-500 text-white py-20">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">Quem Somos</h1>
+          <div className="text-6xl mb-4">🍴</div>
+          <h1 className="text-5xl font-bold mb-6">Bem-vindo ao Guia Real do iFood</h1>
           <p className="text-xl text-red-100 max-w-3xl mx-auto">
-            Somos apaixonados pela gastronomia de Vila Velha e dedicados a conectar você aos melhores sabores da cidade
+            Um lugar onde a verdade sobre a comida fala mais alto. Aqui não tem maquiagem: só recomendações honestas, baseadas em experiências reais.
           </p>
         </div>
       </section>
 
       <div className="container mx-auto px-4 py-12">
-        {/* Nossa História */}
+        {/* Nossa História Real */}
         <section className="mb-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold text-gray-800 mb-6">Nossa História</h2>
-              <div className="space-y-4 text-gray-600">
+              <h2 className="text-3xl font-bold text-gray-800 mb-6">A História Verdadeira</h2>
+              <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
-                  O <strong>Top iFood Vila Velha</strong> nasceu da paixão pela rica gastronomia capixaba e do desejo de 
-                  facilitar a vida dos moradores de Vila Velha na hora de escolher onde pedir comida.
+                  Se você é cliente assíduo do iFood como eu, já deve ter passado por isso: aquela vontade de comer algo gostoso, ver uma nota alta, fotos incríveis, comentários cheios de elogios… e, na hora H, a comida chega e a decepção vem junto.
                 </p>
                 <p>
-                  Fundado em 2024, nosso projeto surgiu da necessidade de criar um guia confiável e imparcial 
-                  dos melhores restaurantes da cidade, baseado em dados reais do iFood e na experiência 
-                  genuína dos clientes.
+                  Paguei mais caro achando que ia ser bom, e muitas vezes parecia que a avaliação tinha sido feita por família e amigos do dono, não por clientes de verdade.
                 </p>
                 <p>
-                  Somos uma equipe local que conhece Vila Velha como a palma da mão. Desde a tradicional 
-                  moqueca capixaba da Praia da Costa até os modernos hambúrgueres gourmet do Centro, 
-                  catalogamos e avaliamos cada estabelecimento com critério e transparência.
+                  <strong>Depois de tantas frustrações, decidi criar este espaço.</strong> Um lugar onde a verdade sobre a comida fala mais alto. Afinal, como apaixonado por comida, sempre recebo perguntas dos meus amigos: "onde encontro uma torta de verdade?", "qual pizza realmente vale a pena?", "onde tem a coxinha nota 10?".
+                </p>
+                <p className="text-red-600 font-semibold">
+                  Foi assim que nasceu este projeto: um guia feito para você escolher com confiança, sem cair em ciladas e sem jogar dinheiro fora.
                 </p>
               </div>
             </div>
@@ -66,10 +65,14 @@ export default function AboutPage() {
             <div className="relative h-96 rounded-xl overflow-hidden">
               <Image
                 src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4"
-                alt="Restaurante em Vila Velha"
+                alt="Comida real vs expectativa"
                 fill
                 className="object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <div className="absolute bottom-4 left-4 text-white">
+                <p className="text-sm font-medium">Experiências reais, sem maquiagem</p>
+              </div>
             </div>
           </div>
         </section>
