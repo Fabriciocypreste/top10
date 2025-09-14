@@ -375,14 +375,16 @@ class TopiFoodVVBackendTester:
             if response.status_code == 200:
                 data = response.json()
                 categories = data.get('categories', [])
+                subcategories = data.get('subcategories', [])
                 
-                expected_categories = ['Italiana', 'Frutos do Mar', 'Hamburgueria', 'Japonesa', 
-                                     'Pizza', 'Açaí e Vitaminas']
+                expected_categories = ['Italiana', 'Pizza', 'Steakhouse', 'Hamburgueria', 
+                                     'Açaí e Vitaminas', 'Japonesa', 'Fast Food', 'Salgaderia', 
+                                     'Lanchonete', 'Frutos do Mar', 'Churrascaria']
                 found_categories = [cat for cat in expected_categories if cat in categories]
                 
-                if len(found_categories) >= 6:
+                if len(found_categories) >= 8:
                     self.log_test("GET /api/categories", True, 
-                                f"Retrieved {len(categories)} categories: {categories}")
+                                f"Retrieved {len(categories)} categories and {len(subcategories)} subcategories")
                 else:
                     self.log_test("GET /api/categories", False, 
                                 f"Missing expected categories. Found: {found_categories}")
@@ -392,6 +394,186 @@ class TopiFoodVVBackendTester:
                 
         except Exception as e:
             self.log_test("GET /api/categories", False, f"Request failed: {str(e)}")
+    
+    def test_get_specialties(self):
+        """Test GET /api/specialties - List all available specialties"""
+        try:
+            response = requests.get(f"{API_BASE}/specialties", timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                specialties = data.get('specialties', [])
+                
+                expected_specialties = ['Melhor Pizza', 'Melhor Hambúrguer', 'Melhor Moqueca', 
+                                      'Melhor Açaí', 'Melhor Coxinha', 'Melhor Sushi', 'Melhor Picanha']
+                found_specialties = [spec for spec in expected_specialties if spec in specialties]
+                
+                if len(found_specialties) >= 5:
+                    self.log_test("GET /api/specialties", True, 
+                                f"Retrieved {len(specialties)} specialties: {specialties}")
+                else:
+                    self.log_test("GET /api/specialties", False, 
+                                f"Missing expected specialties. Found: {found_specialties}")
+            else:
+                self.log_test("GET /api/specialties", False, 
+                            f"HTTP {response.status_code}: {response.text}")
+                
+        except Exception as e:
+            self.log_test("GET /api/specialties", False, f"Request failed: {str(e)}")
+    
+    def test_get_specialty_rankings_all(self):
+        """Test GET /api/specialty-rankings - Get all specialty rankings"""
+        try:
+            response = requests.get(f"{API_BASE}/specialty-rankings", timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                specialty_rankings = data.get('specialtyRankings', {})
+                
+                expected_specialties = ['Melhor Pizza', 'Melhor Hambúrguer', 'Melhor Moqueca']
+                found_specialties = [spec for spec in expected_specialties if spec in specialty_rankings]
+                
+                if len(found_specialties) >= 3:
+                    ranking_info = {}
+                    for specialty in found_specialties:
+                        restaurants = specialty_rankings[specialty]
+                        ranking_info[specialty] = f"{len(restaurants)} restaurants"
+                    
+                    self.log_test("GET /api/specialty-rankings", True, 
+                                f"Retrieved specialty rankings: {ranking_info}")
+                else:
+                    self.log_test("GET /api/specialty-rankings", False, 
+                                f"Missing expected specialty rankings. Found: {found_specialties}")
+            else:
+                self.log_test("GET /api/specialty-rankings", False, 
+                            f"HTTP {response.status_code}: {response.text}")
+                
+        except Exception as e:
+            self.log_test("GET /api/specialty-rankings", False, f"Request failed: {str(e)}")
+    
+    def test_get_specialty_ranking_pizza(self):
+        """Test GET /api/specialty-rankings?specialty=Melhor Pizza - Get pizza specialty ranking"""
+        try:
+            response = requests.get(f"{API_BASE}/specialty-rankings?specialty=Melhor Pizza", timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                specialty = data.get('specialty')
+                restaurants = data.get('restaurants', [])
+                
+                if specialty == "Melhor Pizza" and len(restaurants) > 0:
+                    # Verify restaurants have pizza specialties
+                    pizza_restaurants = []
+                    for restaurant in restaurants:
+                        if 'specialties' in restaurant and 'Melhor Pizza' in restaurant['specialties']:
+                            pizza_restaurants.append(restaurant['name'])
+                    
+                    if len(pizza_restaurants) > 0:
+                        self.log_test("Specialty ranking - Melhor Pizza", True, 
+                                    f"Found {len(pizza_restaurants)} pizza specialists: {pizza_restaurants}")
+                    else:
+                        self.log_test("Specialty ranking - Melhor Pizza", False, 
+                                    "No restaurants with pizza specialty found")
+                else:
+                    self.log_test("Specialty ranking - Melhor Pizza", False, 
+                                f"Invalid response format or no restaurants")
+            else:
+                self.log_test("Specialty ranking - Melhor Pizza", False, 
+                            f"HTTP {response.status_code}: {response.text}")
+                
+        except Exception as e:
+            self.log_test("Specialty ranking - Melhor Pizza", False, f"Request failed: {str(e)}")
+    
+    def test_get_specialty_ranking_hamburger(self):
+        """Test GET /api/specialty-rankings?specialty=Melhor Hambúrguer - Get hamburger specialty ranking"""
+        try:
+            response = requests.get(f"{API_BASE}/specialty-rankings?specialty=Melhor Hambúrguer", timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                specialty = data.get('specialty')
+                restaurants = data.get('restaurants', [])
+                
+                if specialty == "Melhor Hambúrguer" and len(restaurants) > 0:
+                    hamburger_restaurants = [r['name'] for r in restaurants if 
+                                           'specialties' in r and 'Melhor Hambúrguer' in r['specialties']]
+                    
+                    if len(hamburger_restaurants) > 0:
+                        self.log_test("Specialty ranking - Melhor Hambúrguer", True, 
+                                    f"Found {len(hamburger_restaurants)} hamburger specialists: {hamburger_restaurants}")
+                    else:
+                        self.log_test("Specialty ranking - Melhor Hambúrguer", False, 
+                                    "No restaurants with hamburger specialty found")
+                else:
+                    self.log_test("Specialty ranking - Melhor Hambúrguer", False, 
+                                f"Invalid response format or no restaurants")
+            else:
+                self.log_test("Specialty ranking - Melhor Hambúrguer", False, 
+                            f"HTTP {response.status_code}: {response.text}")
+                
+        except Exception as e:
+            self.log_test("Specialty ranking - Melhor Hambúrguer", False, f"Request failed: {str(e)}")
+    
+    def test_get_specialty_ranking_moqueca(self):
+        """Test GET /api/specialty-rankings?specialty=Melhor Moqueca - Get moqueca specialty ranking"""
+        try:
+            response = requests.get(f"{API_BASE}/specialty-rankings?specialty=Melhor Moqueca", timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                specialty = data.get('specialty')
+                restaurants = data.get('restaurants', [])
+                
+                if specialty == "Melhor Moqueca" and len(restaurants) > 0:
+                    moqueca_restaurants = [r['name'] for r in restaurants if 
+                                         'specialties' in r and 'Melhor Moqueca' in r['specialties']]
+                    
+                    if len(moqueca_restaurants) > 0:
+                        self.log_test("Specialty ranking - Melhor Moqueca", True, 
+                                    f"Found {len(moqueca_restaurants)} moqueca specialists: {moqueca_restaurants}")
+                    else:
+                        self.log_test("Specialty ranking - Melhor Moqueca", False, 
+                                    "No restaurants with moqueca specialty found")
+                else:
+                    self.log_test("Specialty ranking - Melhor Moqueca", False, 
+                                f"Invalid response format or no restaurants")
+            else:
+                self.log_test("Specialty ranking - Melhor Moqueca", False, 
+                            f"HTTP {response.status_code}: {response.text}")
+                
+        except Exception as e:
+            self.log_test("Specialty ranking - Melhor Moqueca", False, f"Request failed: {str(e)}")
+    
+    def test_post_contact_form(self):
+        """Test POST /api/contact - Test contact form submission"""
+        try:
+            contact_data = {
+                "name": "João Silva",
+                "email": "joao.silva@email.com",
+                "subject": "Sugestão de novo restaurante",
+                "message": "Gostaria de sugerir a inclusão do Restaurante XYZ no ranking de Vila Velha. Eles têm uma excelente moqueca capixaba!"
+            }
+            
+            response = requests.post(f"{API_BASE}/contact", 
+                                   json=contact_data, 
+                                   headers={'Content-Type': 'application/json'},
+                                   timeout=10)
+            
+            if response.status_code == 200:
+                result = response.json()
+                
+                if result.get('success') and 'message' in result:
+                    self.log_test("POST /api/contact", True, 
+                                f"Contact form submitted successfully: {result['message']}")
+                else:
+                    self.log_test("POST /api/contact", False, 
+                                "Contact form response missing success or message")
+            else:
+                self.log_test("POST /api/contact", False, 
+                            f"HTTP {response.status_code}: {response.text}")
+                
+        except Exception as e:
+            self.log_test("POST /api/contact", False, f"Request failed: {str(e)}")
     
     def test_post_review(self):
         """Test POST /api/reviews - Create new review"""
