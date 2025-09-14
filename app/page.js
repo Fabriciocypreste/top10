@@ -321,11 +321,13 @@ export default function App() {
               </div>
             </div>
             <nav className="hidden md:flex items-center gap-6">
-              <Link href="/restaurants" className="text-gray-600 hover:text-gray-800">Restaurantes</Link>
-              <Link href="/specialties" className="text-gray-600 hover:text-gray-800">Especialidades</Link>
-              <Link href="/ranking" className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">Top 10</Link>
-              <Link href="/about" className="text-gray-600 hover:text-gray-800">Quem Somos</Link>
-              <Link href="/contact" className="text-gray-600 hover:text-gray-800">Contato</Link>
+              <Link href="/restaurants" className="text-gray-600 hover:text-gray-800">🍽️ Restaurantes</Link>
+              <Link href="/specialties" className="text-gray-600 hover:text-gray-800">🏆 Especialidades</Link>
+              <Link href="/ranking" className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">📊 Top 10</Link>
+              <Link href="/blog" className="text-gray-600 hover:text-gray-800">📰 Blog</Link>
+              <Link href="/eventos" className="text-gray-600 hover:text-gray-800">🎉 Eventos</Link>
+              <Link href="/about" className="text-gray-600 hover:text-gray-800">ℹ️ Sobre</Link>
+              <Link href="/contact" className="text-gray-600 hover:text-gray-800">📞 Contato</Link>
             </nav>
           </div>
         </div>
