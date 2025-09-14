@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Star, Clock, DollarSign, Trophy, TrendingUp, Zap, Heart } from 'lucide-react';
+import { Star, Clock, DollarSign, Trophy, TrendingUp, Zap, Heart, Award, MapPin, Phone } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -12,6 +12,7 @@ export default function App() {
     bestValue: [],
     mostPopular: []
   });
+  const [specialtyRankings, setSpecialtyRankings] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -19,6 +20,7 @@ export default function App() {
   useEffect(() => {
     fetchCategories();
     fetchRankings();
+    fetchSpecialtyRankings();
   }, [selectedCategory]);
 
   const fetchCategories = async () => {
@@ -44,6 +46,16 @@ export default function App() {
       console.error('Error fetching rankings:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchSpecialtyRankings = async () => {
+    try {
+      const response = await fetch('/api/specialties');
+      const data = await response.json();
+      setSpecialtyRankings(data.specialties);
+    } catch (error) {
+      console.error('Error fetching specialties:', error);
     }
   };
 
@@ -154,12 +166,12 @@ export default function App() {
                 <p className="text-gray-600 text-sm">Os melhores restaurantes da cidade</p>
               </div>
             </div>
-            <Link 
-              href="/restaurants"
-              className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg transition-colors"
-            >
-              Ver Todos
-            </Link>
+            <nav className="hidden md:flex items-center gap-6">
+              <Link href="/restaurants" className="text-gray-600 hover:text-gray-800">Restaurantes</Link>
+              <Link href="/specialties" className="text-gray-600 hover:text-gray-800">Especialidades</Link>
+              <Link href="/about" className="text-gray-600 hover:text-gray-800">Quem Somos</Link>
+              <Link href="/contact" className="text-gray-600 hover:text-gray-800">Contato</Link>
+            </nav>
           </div>
         </div>
       </header>
@@ -214,6 +226,41 @@ export default function App() {
         </div>
       </section>
 
+      {/* Specialty Rankings Section */}
+      <section className="bg-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">Rankings por Especialidade</h2>
+            <p className="text-gray-600">Encontre os melhores de cada categoria</p>
+          </div>
+          
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {specialtyRankings.slice(0, 10).map((specialty) => (
+              <Link
+                key={specialty}
+                href={`/specialty/${encodeURIComponent(specialty)}`}
+                className="bg-gradient-to-br from-red-50 to-orange-50 border border-red-100 rounded-xl p-4 text-center hover:shadow-lg transition-all duration-300 hover:scale-105"
+              >
+                <div className="bg-red-500 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <Award className="h-6 w-6 text-white" />
+                </div>
+                <h3 className="font-semibold text-gray-800 text-sm">{specialty}</h3>
+              </Link>
+            ))}
+          </div>
+          
+          <div className="text-center mt-8">
+            <Link 
+              href="/specialties"
+              className="inline-flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg transition-colors"
+            >
+              Ver Todas as Especialidades
+              <Award className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Main Content */}
       <main className="container mx-auto px-4 py-12">
         <RankingSection
@@ -249,10 +296,34 @@ export default function App() {
         />
       </main>
 
+      {/* Call to Action */}
+      <section className="bg-red-500 text-white py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-4">Não encontrou o que procurava?</h2>
+          <p className="text-xl mb-8 text-red-100">
+            Explore nossa lista completa de restaurantes ou sugira um novo estabelecimento
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link 
+              href="/restaurants"
+              className="bg-white text-red-500 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold transition-colors"
+            >
+              Ver Todos os Restaurantes
+            </Link>
+            <Link 
+              href="/contact"
+              className="border-2 border-white text-white hover:bg-white hover:text-red-500 px-8 py-3 rounded-lg font-semibold transition-colors"
+            >
+              Sugerir Restaurante
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-gray-800 text-white py-12">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <div className="bg-red-500 p-2 rounded-xl">
@@ -260,10 +331,14 @@ export default function App() {
                 </div>
                 <h3 className="text-xl font-bold">Top iFood Vila Velha</h3>
               </div>
-              <p className="text-gray-400">
+              <p className="text-gray-400 mb-4">
                 Seu guia definitivo para os melhores restaurantes de Vila Velha, ES. 
                 Rankings atualizados diariamente com base em dados reais.
               </p>
+              <div className="flex items-center gap-2 text-gray-400 text-sm">
+                <MapPin className="h-4 w-4" />
+                <span>Vila Velha, Espírito Santo</span>
+              </div>
             </div>
             
             <div>
@@ -277,21 +352,33 @@ export default function App() {
             </div>
             
             <div>
-              <h4 className="font-semibold mb-4">Vila Velha, ES</h4>
-              <p className="text-gray-400 text-sm mb-4">
-                Cobrimos toda a região de Vila Velha incluindo Centro, Praia da Costa, 
-                Itapoã, Paul, Glória e adjacências.
-              </p>
-              <p className="text-gray-400 text-sm">
-                📍 Baseado em dados do iFood<br />
-                📊 Atualizado diariamente<br />
-                ⭐ Rankings reais e imparciais
-              </p>
+              <h4 className="font-semibold mb-4">Especialidades</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><Link href="/specialty/Melhor Pizza" className="hover:text-white">Melhor Pizza</Link></li>
+                <li><Link href="/specialty/Melhor Hambúrguer" className="hover:text-white">Melhor Hambúrguer</Link></li>
+                <li><Link href="/specialty/Melhor Moqueca" className="hover:text-white">Melhor Moqueca</Link></li>
+                <li><Link href="/specialty/Melhor Açaí" className="hover:text-white">Melhor Açaí</Link></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Contato</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><Link href="/about" className="hover:text-white">Quem Somos</Link></li>
+                <li><Link href="/contact" className="hover:text-white">Fale Conosco</Link></li>
+                <li>
+                  <div className="flex items-center gap-2">
+                    <Phone className="h-4 w-4" />
+                    <span>(27) 3000-0000</span>
+                  </div>
+                </li>
+              </ul>
             </div>
           </div>
           
           <div className="border-t border-gray-700 pt-6 mt-8 text-center text-gray-400 text-sm">
             <p>&copy; 2024 Top iFood Vila Velha. Todos os direitos reservados.</p>
+            <p className="mt-2">📍 Baseado em dados reais do iFood • 📊 Atualizado diariamente • ⭐ Rankings imparciais</p>
           </div>
         </div>
       </footer>

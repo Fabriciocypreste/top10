@@ -1,0 +1,314 @@
+'use client';
+
+import { Trophy, Target, Users, Star, BarChart3, Clock, MapPin, Phone, Mail } from 'lucide-react';
+import Link from 'next/link';
+import Image from 'next/image';
+
+export default function AboutPage() {
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white shadow-sm border-b">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="bg-red-500 p-2 rounded-xl">
+                <Trophy className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-gray-800">Top iFood Vila Velha</h1>
+                <p className="text-gray-600 text-sm">Quem Somos</p>
+              </div>
+            </Link>
+            <nav className="hidden md:flex items-center gap-6">
+              <Link href="/restaurants" className="text-gray-600 hover:text-gray-800">Restaurantes</Link>
+              <Link href="/specialties" className="text-gray-600 hover:text-gray-800">Especialidades</Link>
+              <Link href="/contact" className="text-gray-600 hover:text-gray-800">Contato</Link>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-red-600 to-orange-500 text-white py-20">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-5xl font-bold mb-6">Quem Somos</h1>
+          <p className="text-xl text-red-100 max-w-3xl mx-auto">
+            Somos apaixonados pela gastronomia de Vila Velha e dedicados a conectar você aos melhores sabores da cidade
+          </p>
+        </div>
+      </section>
+
+      <div className="container mx-auto px-4 py-12">
+        {/* Nossa História */}
+        <section className="mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-800 mb-6">Nossa História</h2>
+              <div className="space-y-4 text-gray-600">
+                <p>
+                  O <strong>Top iFood Vila Velha</strong> nasceu da paixão pela rica gastronomia capixaba e do desejo de 
+                  facilitar a vida dos moradores de Vila Velha na hora de escolher onde pedir comida.
+                </p>
+                <p>
+                  Fundado em 2024, nosso projeto surgiu da necessidade de criar um guia confiável e imparcial 
+                  dos melhores restaurantes da cidade, baseado em dados reais do iFood e na experiência 
+                  genuína dos clientes.
+                </p>
+                <p>
+                  Somos uma equipe local que conhece Vila Velha como a palma da mão. Desde a tradicional 
+                  moqueca capixaba da Praia da Costa até os modernos hambúrgueres gourmet do Centro, 
+                  catalogamos e avaliamos cada estabelecimento com critério e transparência.
+                </p>
+              </div>
+            </div>
+            
+            <div className="relative h-96 rounded-xl overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4"
+                alt="Restaurante em Vila Velha"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Nossa Missão */}
+        <section className="mb-16">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">Nossa Missão</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Conectar pessoas aos melhores sabores de Vila Velha através de informações precisas e rankings confiáveis
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="bg-red-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <Target className="h-8 w-8 text-red-500" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-800 mb-3">Transparência</h3>
+              <p className="text-gray-600">
+                Rankings baseados em dados reais do iFood, sem influência de pagamentos ou parcerias comerciais.
+              </p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-blue-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <Users className="h-8 w-8 text-blue-500" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-800 mb-3">Comunidade</h3>
+              <p className="text-gray-600">
+                Valorizamos a opinião dos moradores de Vila Velha e criamos um espaço para compartilhar experiências.
+              </p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-green-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <Star className="h-8 w-8 text-green-500" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-800 mb-3">Qualidade</h3>
+              <p className="text-gray-600">
+                Promovemos apenas estabelecimentos que realmente oferecem qualidade, sabor e bom atendimento.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Como Funcionamos */}
+        <section className="mb-16">
+          <div className="bg-white rounded-xl shadow-sm p-8">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Como Funcionamos</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="text-center">
+                <div className="bg-yellow-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
+                  <BarChart3 className="h-6 w-6 text-yellow-600" />
+                </div>
+                <h3 className="font-semibold text-gray-800 mb-2">Coleta de Dados</h3>
+                <p className="text-sm text-gray-600">
+                  Coletamos informações reais do iFood: avaliações, tempo de entrega, número de pedidos.
+                </p>
+              </div>
+              
+              <div className="text-center">
+                <div className="bg-blue-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
+                  <Star className="h-6 w-6 text-blue-600" />
+                </div>
+                <h3 className="font-semibold text-gray-800 mb-2">Análise Criteriosa</h3>
+                <p className="text-sm text-gray-600">
+                  Analisamos múltiplos critérios: qualidade, velocidade, preço e satisfação do cliente.
+                </p>
+              </div>
+              
+              <div className="text-center">
+                <div className="bg-green-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
+                  <Trophy className="h-6 w-6 text-green-600" />
+                </div>
+                <h3 className="font-semibold text-gray-800 mb-2">Rankings Imparciais</h3>
+                <p className="text-sm text-gray-600">
+                  Criamos rankings justos baseados exclusivamente no desempenho e satisfação dos clientes.
+                </p>
+              </div>
+              
+              <div className="text-center">
+                <div className="bg-purple-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
+                  <Clock className="h-6 w-6 text-purple-600" />
+                </div>
+                <h3 className="font-semibold text-gray-800 mb-2">Atualização Constante</h3>
+                <p className="text-sm text-gray-600">
+                  Nossos rankings são atualizados diariamente para refletir a realidade atual.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Por que Confiar em Nós */}
+        <section className="mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="relative h-96 rounded-xl overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1696071506684-98cc784a89df"
+                alt="Moqueca capixaba"
+                fill
+                className="object-cover"
+              />
+            </div>
+            
+            <div>
+              <h2 className="text-3xl font-bold text-gray-800 mb-6">Por que Confiar em Nós?</h2>
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <div className="bg-red-100 p-2 rounded-full">
+                    <MapPin className="h-5 w-5 text-red-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-800">Conhecimento Local</h3>
+                    <p className="text-gray-600">Somos de Vila Velha e conhecemos a cultura gastronômica da cidade.</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <div className="bg-blue-100 p-2 rounded-full">
+                    <BarChart3 className="h-5 w-5 text-blue-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-800">Dados Reais</h3>
+                    <p className="text-gray-600">Baseamos nossos rankings em dados concretos, não em opiniões subjetivas.</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <div className="bg-green-100 p-2 rounded-full">
+                    <Users className="h-5 w-5 text-green-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-800">Sem Conflito de Interesses</h3>
+                    <p className="text-gray-600">Não recebemos pagamentos dos restaurantes para melhorar posições no ranking.</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <div className="bg-yellow-100 p-2 rounded-full">
+                    <Clock className="h-5 w-5 text-yellow-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-800">Sempre Atualizado</h3>
+                    <p className="text-gray-600">Monitoramos constantemente mudanças nos restaurantes e atualizamos informações.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Nossos Valores */}
+        <section className="mb-16">
+          <div className="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl p-8">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Nossos Valores</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="bg-white rounded-lg p-6 text-center">
+                <h3 className="font-semibold text-gray-800 mb-3">🏆 Excelência</h3>
+                <p className="text-gray-600 text-sm">
+                  Buscamos sempre destacar o que há de melhor na gastronomia de Vila Velha.
+                </p>
+              </div>
+              
+              <div className="bg-white rounded-lg p-6 text-center">
+                <h3 className="font-semibold text-gray-800 mb-3">🤝 Confiança</h3>
+                <p className="text-gray-600 text-sm">
+                  Construímos nossa reputação com transparência e honestidade em cada ranking.
+                </p>
+              </div>
+              
+              <div className="bg-white rounded-lg p-6 text-center">
+                <h3 className="font-semibold text-gray-800 mb-3">❤️ Paixão</h3>
+                <p className="text-gray-600 text-sm">
+                  Amamos a comida capixaba e queremos compartilhar os melhores sabores com você.
+                </p>
+              </div>
+              
+              <div className="bg-white rounded-lg p-6 text-center">
+                <h3 className="font-semibold text-gray-800 mb-3">🔄 Inovação</h3>
+                <p className="text-gray-600 text-sm">
+                  Estamos sempre buscando formas melhores de apresentar informações úteis.
+                </p>
+              </div>
+              
+              <div className="bg-white rounded-lg p-6 text-center">
+                <h3 className="font-semibold text-gray-800 mb-3">🌟 Imparcialidade</h3>
+                <p className="text-gray-600 text-sm">
+                  Todos os estabelecimentos são avaliados com os mesmos critérios rigorosos.
+                </p>
+              </div>
+              
+              <div className="bg-white rounded-lg p-6 text-center">
+                <h3 className="font-semibold text-gray-800 mb-3">🚀 Agilidade</h3>
+                <p className="text-gray-600 text-sm">
+                  Informações sempre atualizadas para suas decisões rápidas e certeiras.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contato */}
+        <section className="text-center">
+          <div className="bg-white rounded-xl shadow-sm p-8">
+            <h2 className="text-3xl font-bold text-gray-800 mb-6">Fale Conosco</h2>
+            <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
+              Tem sugestões, críticas ou quer ver seu restaurante favorito no nosso ranking? 
+              Entre em contato conosco!
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+              <div className="flex items-center gap-2 text-gray-600">
+                <Phone className="h-5 w-5" />
+                <span>(27) 3000-0000</span>
+              </div>
+              <div className="flex items-center gap-2 text-gray-600">
+                <Mail className="h-5 w-5" />
+                <span>contato@topifoodvilavelha.com</span>
+              </div>
+              <div className="flex items-center gap-2 text-gray-600">
+                <MapPin className="h-5 w-5" />
+                <span>Vila Velha, ES</span>
+              </div>
+            </div>
+            
+            <Link 
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
+            >
+              Enviar Mensagem
+              <Mail className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

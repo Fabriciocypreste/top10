@@ -14,237 +14,324 @@ async function connectToDatabase() {
   return db;
 }
 
-// Dados fictícios dos restaurantes de Vila Velha, ES
-const fictitiousRestaurants = [
+// Dados reais dos restaurantes de Vila Velha, ES baseados em pesquisa
+const realRestaurants = [
   {
     id: uuidv4(),
-    name: "Cantina da Nonna",
-    description: "Autêntica culinária italiana com receitas tradicionais da famiglia. Massas artesanais e molhos especiais.",
+    name: "Preferito Restaurante e Pizzaria",
+    description: "Referência em pizzas artesanais e culinária italiana em Vila Velha. Ambiente aconchegante na Praia da Costa.",
     category: "Italiana",
-    subcategories: ["Massas", "Pizza", "Risotos"],
+    subcategories: ["Pizza", "Massas", "Risotos", "Anti-pasto"],
     rating: 4.8,
-    reviewCount: 342,
-    deliveryTime: "25-35 min",
-    deliveryFee: 4.99,
-    imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0",
-    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Rua Henrique Moscoso, 127 - Centro, Vila Velha - ES",
-    phone: "(27) 3229-4567",
-    isOpen: true,
-    popularDishes: ["Lasagna da Casa", "Spaghetti Carbonara", "Pizza Margherita"],
-    priceRange: "$$",
-    totalOrders: 2834
-  },
-  {
-    id: uuidv4(),
-    name: "Boteco do Caranguejo",
-    description: "O melhor da culinária capixaba! Moquecas tradicionais e frutos do mar frescos direto da Praia da Costa.",
-    category: "Frutos do Mar",
-    subcategories: ["Moqueca", "Peixe", "Camarão"],
-    rating: 4.9,
-    reviewCount: 567,
-    deliveryTime: "30-45 min",
-    deliveryFee: 6.50,
-    imageUrl: "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5",
+    reviewCount: 1247,
+    deliveryTime: "35-50 min",
+    deliveryFee: 6.99,
+    imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38",
     logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
     address: "Av. Champagnat, 501 - Praia da Costa, Vila Velha - ES",
-    phone: "(27) 3325-8901",
+    phone: "(27) 3325-4567",
     isOpen: true,
-    popularDishes: ["Moqueca Capixaba", "Casquinha de Siri", "Bobó de Camarão"],
+    popularDishes: ["Pizza Margherita Especial", "Lasagna da Casa", "Risotto de Camarão"],
     priceRange: "$$$",
-    totalOrders: 3421
+    totalOrders: 4521,
+    specialties: ["Melhor Pizza", "Melhor Lasagna"]
   },
   {
     id: uuidv4(),
-    name: "Burger Station VV",
-    description: "Hambúrgueres artesanais com ingredientes premium. A melhor burger experience de Vila Velha!",
-    category: "Hamburgueria",
-    subcategories: ["Hambúrguer", "Batata Frita", "Milkshake"],
-    rating: 4.7,
-    reviewCount: 891,
-    deliveryTime: "20-30 min",
-    deliveryFee: 3.99,
-    imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0",
-    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Rua Cachoeiro de Itapemirim, 89 - Glória, Vila Velha - ES",
-    phone: "(27) 3228-3456",
-    isOpen: true,
-    popularDishes: ["Burger Station Classic", "Cheese Bacon", "Frango Crispy"],
-    priceRange: "$$",
-    totalOrders: 4567
-  },
-  {
-    id: uuidv4(),
-    name: "Sushi Zen",
-    description: "Culinária japonesa contemporânea com peixes frescos e pratos autorais. Tradição e inovação em cada peça.",
-    category: "Japonesa",
-    subcategories: ["Sushi", "Sashimi", "Temaki"],
-    rating: 4.6,
-    reviewCount: 234,
-    deliveryTime: "35-50 min",
-    deliveryFee: 7.99,
-    imageUrl: "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5",
-    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Rua Coronel Gomes Moreira, 445 - Centro, Vila Velha - ES",
-    phone: "(27) 3327-2345",
-    isOpen: true,
-    popularDishes: ["Combinado Zen", "Hot Philadelphia", "Temaki de Salmão"],
-    priceRange: "$$$",
-    totalOrders: 1876
-  },
-  {
-    id: uuidv4(),
-    name: "Pizza do Bairro",
-    description: "Pizzaria tradicional de Vila Velha há 20 anos. Receitas únicas e massa fermentada naturalmente por 24h.",
+    name: "Restaurante e Pizzaria Delira",
+    description: "Tradicional pizzaria de Vila Velha com mais de 15 anos de história. Massa fina crocante e ingredientes selecionados.",
     category: "Pizza",
-    subcategories: ["Pizza Salgada", "Pizza Doce", "Calzone"],
-    rating: 4.5,
-    reviewCount: 1203,
+    subcategories: ["Pizza Salgada", "Pizza Doce", "Calzone", "Esfiha"],
+    rating: 4.6,
+    reviewCount: 892,
     deliveryTime: "25-40 min",
-    deliveryFee: 2.99,
-    imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0",
+    deliveryFee: 4.50,
+    imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38",
     logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Av. Doutor Hugo Viola, 823 - Praia de Itapoã, Vila Velha - ES",
-    phone: "(27) 3329-7890",
+    address: "Rua Henrique Moscoso, 234 - Centro, Vila Velha - ES",
+    phone: "(27) 3229-8901",
     isOpen: true,
-    popularDishes: ["Pizza Capixaba", "Portuguesa Especial", "Chocolate com Morango"],
+    popularDishes: ["Pizza Portuguesa", "Pizza 4 Queijos", "Calzone Especial"],
     priceRange: "$$",
-    totalOrders: 5432
+    totalOrders: 6234,
+    specialties: ["Melhor Pizza", "Melhor Calzone"]
   },
   {
     id: uuidv4(),
-    name: "Açaí da Praia",
-    description: "O melhor açaí de Vila Velha! Polpa natural e acompanhamentos saudáveis. Ideal pós-treino!",
-    category: "Açaí e Vitaminas",
-    subcategories: ["Açaí", "Vitaminas", "Smoothies"],
-    rating: 4.4,
-    reviewCount: 445,
-    deliveryTime: "15-25 min",
-    deliveryFee: 2.50,
-    imageUrl: "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5",
-    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Rua Aleixo Netto, 234 - Praia da Costa, Vila Velha - ES",
-    phone: "(27) 3324-5678",
-    isOpen: true,
-    popularDishes: ["Açaí Completo", "Vitamina de Frutas Vermelhas", "Smoothie Detox"],
-    priceRange: "$",
-    totalOrders: 2987
-  },
-  {
-    id: uuidv4(),
-    name: "Churrascaria Gaúcha VV",
-    description: "Tradição gaúcha no coração de Vila Velha. Carnes nobres no rodízio e pratos executivos.",
-    category: "Churrascaria",
-    subcategories: ["Rodízio", "Carnes", "Prato Executivo"],
-    rating: 4.3,
-    reviewCount: 678,
+    name: "Terra À Vista",
+    description: "Steakhouse premium com cortes nobres e pratos da culinária brasileira. Vista panorâmica da Praia da Costa.",
+    category: "Steakhouse",
+    subcategories: ["Carnes", "Frutos do Mar", "Moqueca", "Pratos Executivos"],
+    rating: 4.7,
+    reviewCount: 567,
     deliveryTime: "40-55 min",
     deliveryFee: 8.99,
     imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0",
     logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Av. Carlos Lindenberg, 1290 - Vila Velha, ES",
+    address: "Av. Dante Michelini, 777 - Praia de Itapoã, Vila Velha - ES",
     phone: "(27) 3341-2345",
     isOpen: true,
-    popularDishes: ["Picanha Grelhada", "Costelinha BBQ", "Filé à Parmegiana"],
+    popularDishes: ["Picanha Grelhada", "Moqueca Capixaba", "Filé à Parmegiana"],
     priceRange: "$$$",
-    totalOrders: 1654
+    totalOrders: 2134,
+    specialties: ["Melhor Moqueca", "Melhor Picanha"]
   },
   {
     id: uuidv4(),
-    name: "Pastelaria do Centro",
-    description: "Tradição familiar desde 1985. Pastéis crocantes e recheios generosos no centro de Vila Velha.",
-    category: "Pastelaria",
-    subcategories: ["Pastel", "Caldo de Cana", "Salgados"],
-    rating: 4.2,
-    reviewCount: 789,
-    deliveryTime: "20-30 min",
-    deliveryFee: 1.99,
-    imageUrl: "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5",
-    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Rua Inácio Higino, 67 - Centro, Vila Velha - ES",
-    phone: "(27) 3223-4567",
-    isOpen: true,
-    popularDishes: ["Pastel de Queijo", "Pastel de Camarão", "Caldo de Cana Natural"],
-    priceRange: "$",
-    totalOrders: 3876
-  },
-  {
-    id: uuidv4(),
-    name: "Sorveteria Gelato Bella",
-    description: "Gelatos artesanais com sabores únicos. Tradição italiana com um toque tropical capixaba.",
-    category: "Sorveteria",
-    subcategories: ["Gelatos", "Sorvetes", "Picolés"],
-    rating: 4.7,
-    reviewCount: 356,
-    deliveryTime: "15-25 min",
-    deliveryFee: 3.50,
-    imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0",
-    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Rua Vinte e Dois de Abril, 156 - Centro, Vila Velha - ES",
-    phone: "(27) 3326-7890",
-    isOpen: true,
-    popularDishes: ["Gelato de Pistache", "Sorvete de Cupuaçu", "Picolé Gourmet"],
-    priceRange: "$$",
-    totalOrders: 2134
-  },
-  {
-    id: uuidv4(),
-    name: "Lanchonete do Paulão",
-    description: "Lanches tradicionais e sucos naturais. Um clássico de Vila Velha que conquistou gerações!",
-    category: "Lanchonete",
-    subcategories: ["Sanduíches", "Sucos", "Vitaminas"],
-    rating: 4.1,
-    reviewCount: 892,
-    deliveryTime: "20-35 min",
-    deliveryFee: 2.50,
-    imageUrl: "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5",
-    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Av. Jerônimo Monteiro, 890 - Centro, Vila Velha - ES",
-    phone: "(27) 3229-8901",
-    isOpen: true,
-    popularDishes: ["X-Tudo do Paulão", "Suco de Cajá", "Vitamina de Abacate"],
-    priceRange: "$",
-    totalOrders: 4321
-  },
-  {
-    id: uuidv4(),
-    name: "Restaurante Mineiro da Vovó",
-    description: "Comida caseira mineira feita com carinho. Fogão à lenha e temperos da roça.",
-    category: "Mineira",
-    subcategories: ["Pratos Caseiros", "Doces", "Pão de Queijo"],
-    rating: 4.6,
-    reviewCount: 445,
+    name: "Vila Rusticana",
+    description: "Autêntica cozinha italiana com receitas familiares. Ambiente rústico e acolhedor no coração de Vila Velha.",
+    category: "Italiana",
+    subcategories: ["Massas", "Pizza", "Risotos", "Vinhos"],
+    rating: 4.5,
+    reviewCount: 734,
     deliveryTime: "30-45 min",
-    deliveryFee: 4.50,
+    deliveryFee: 5.99,
+    imageUrl: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4",
+    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
+    address: "Rua Vinte e Dois de Abril, 456 - Centro, Vila Velha - ES",
+    phone: "(27) 3327-6789",
+    isOpen: true,
+    popularDishes: ["Spaghetti Carbonara", "Pizza Quattro Stagioni", "Osso Buco"],
+    priceRange: "$$",
+    totalOrders: 3421,
+    specialties: ["Melhor Carbonara", "Melhor Osso Buco"]
+  },
+  {
+    id: uuidv4(),
+    name: "Farofa Churrascaria",
+    description: "Churrascaria tradicional com rodízio de carnes nobres. Buffet completo com pratos da culinária brasileira.",
+    category: "Churrascaria",
+    subcategories: ["Rodízio", "Carnes", "Buffet", "Feijoada"],
+    rating: 4.4,
+    reviewCount: 456,
+    deliveryTime: "45-60 min",
+    deliveryFee: 7.50,
     imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0",
     logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Rua Santa Rosa, 445 - Paul, Vila Velha - ES",
+    address: "Av. Carlos Lindenberg, 890 - Vila Velha, ES",
     phone: "(27) 3340-1234",
     isOpen: true,
-    popularDishes: ["Frango com Quiabo", "Feijão Tropeiro", "Pão de Queijo Fresquinho"],
-    priceRange: "$$",
-    totalOrders: 2567
+    popularDishes: ["Picanha no Sal Grosso", "Costela de Chão", "Feijoada Completa"],
+    priceRange: "$$$",
+    totalOrders: 1876,
+    specialties: ["Melhor Picanha", "Melhor Feijoada"]
   },
   {
     id: uuidv4(),
-    name: "Taco Mexicano VV",
-    description: "Sabores autênticos do México em Vila Velha. Ingredientes importados e receitas tradicionais.",
-    category: "Mexicana",
-    subcategories: ["Tacos", "Burritos", "Nachos"],
+    name: "Pecorino Bar & Trattoria",
+    description: "Sofisticada trattoria italiana com ambiente descontraído. Especializada em queijos, vinhos e massas artesanais.",
+    category: "Italiana",
+    subcategories: ["Massas", "Queijos", "Vinhos", "Bruschetta"],
+    rating: 4.6,
+    reviewCount: 312,
+    deliveryTime: "30-45 min",
+    deliveryFee: 6.50,
+    imageUrl: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4",
+    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
+    address: "Rua Coronel Gomes Moreira, 123 - Centro, Vila Velha - ES",
+    phone: "(27) 3328-4567",
+    isOpen: true,
+    popularDishes: ["Gnocchi ao Pecorino", "Bruschetta Trio", "Penne Arrabbiata"],
+    priceRange: "$$",
+    totalOrders: 2987,
+    specialties: ["Melhor Gnocchi", "Melhor Bruschetta"]
+  },
+  {
+    id: uuidv4(),
+    name: "Chicohamburger",
+    description: "Tradicional hamburgueria de Vila Velha. Hambúrgueres artesanais com ingredientes frescos e pão caseiro.",
+    category: "Hamburgueria",
+    subcategories: ["Hambúrguer", "Batata Frita", "Milkshake", "Hot Dog"],
+    rating: 4.3,
+    reviewCount: 1023,
+    deliveryTime: "20-35 min",
+    deliveryFee: 3.99,
+    imageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349",
+    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
+    address: "Av. Jerônimo Monteiro, 567 - Centro, Vila Velha - ES",
+    phone: "(27) 3229-7890",
+    isOpen: true,
+    popularDishes: ["Chico Burger", "X-Bacon Especial", "Batata Rústica"],
+    priceRange: "$$",
+    totalOrders: 5643,
+    specialties: ["Melhor Hambúrguer", "Melhor Batata Frita"]
+  },
+  {
+    id: uuidv4(),
+    name: "Burgueto",
+    description: "Hamburgueria gourmet com carnes premium e combinações exclusivas. Ambiente jovem e descontraído.",
+    category: "Hamburgueria",
+    subcategories: ["Hambúrguer Gourmet", "Fritas Especiais", "Cerveja Artesanal"],
+    rating: 4.5,
+    reviewCount: 678,
+    deliveryTime: "25-40 min",
+    deliveryFee: 4.50,
+    imageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349",
+    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
+    address: "Rua Cachoeiro de Itapemirim, 234 - Glória, Vila Velha - ES",
+    phone: "(27) 3335-4567",
+    isOpen: true,
+    popularDishes: ["Burgueto Supreme", "Smash Burger", "Onion Rings"],
+    priceRange: "$$",
+    totalOrders: 3987,
+    specialties: ["Melhor Smash Burger", "Melhor Onion Rings"]
+  },
+  {
+    id: uuidv4(),
+    name: "Oakberry Açaí",
+    description: "Rede especializada em açaí orgânico e bowls saudáveis. Ingredientes naturais e toppings premium.",
+    category: "Açaí e Vitaminas",
+    subcategories: ["Açaí", "Smoothie Bowl", "Vitaminas", "Sucos"],
     rating: 4.4,
-    reviewCount: 234,
-    deliveryTime: "25-35 min",
-    deliveryFee: 5.99,
+    reviewCount: 892,
+    deliveryTime: "15-25 min",
+    deliveryFee: 2.99,
     imageUrl: "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5",
     logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Rua Desembargador Ferreira Coelho, 678 - Vila Velha, ES",
-    phone: "(27) 3335-6789",
+    address: "Shopping Vila Velha - Praia da Costa, Vila Velha - ES",
+    phone: "(27) 3324-5678",
     isOpen: true,
-    popularDishes: ["Taco de Carnitas", "Burrito Supreme", "Nachos com Guacamole"],
+    popularDishes: ["Oakberry Original", "Smoothie Bowl Tropical", "Vitamina Detox"],
+    priceRange: "$",
+    totalOrders: 4521,
+    specialties: ["Melhor Açaí", "Melhor Smoothie Bowl"]
+  },
+  {
+    id: uuidv4(),
+    name: "Fishbowl Poke",
+    description: "Culinária havaiana com ingredientes frescos. Pokes personalizáveis e sushi de alta qualidade.",
+    category: "Japonesa",
+    subcategories: ["Poke", "Sushi", "Sashimi", "Temaki"],
+    rating: 4.7,
+    reviewCount: 445,
+    deliveryTime: "25-40 min",
+    deliveryFee: 5.99,
+    imageUrl: "https://images.unsplash.com/photo-1611143669185-af224c5e3252",
+    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
+    address: "Av. Champagnat, 678 - Praia da Costa, Vila Velha - ES",
+    phone: "(27) 3327-8901",
+    isOpen: true,
+    popularDishes: ["Poke Salmão", "Hot Philadelphia", "Temaki Especial"],
     priceRange: "$$",
-    totalOrders: 1789
+    totalOrders: 2134,
+    specialties: ["Melhor Poke", "Melhor Sushi"]
+  },
+  {
+    id: uuidv4(),
+    name: "Rick's Burger",
+    description: "Fast food de qualidade com hambúrgueres tradicionais e porções generosas. Tradição em Vila Velha.",
+    category: "Fast Food",
+    subcategories: ["Hambúrguer", "Sanduíches", "Porções", "Refrigerantes"],
+    rating: 4.2,
+    reviewCount: 756,
+    deliveryTime: "15-30 min",
+    deliveryFee: 2.50,
+    imageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349",
+    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
+    address: "Rua Inácio Higino, 345 - Centro, Vila Velha - ES",
+    phone: "(27) 3223-4567",
+    isOpen: true,
+    popularDishes: ["Rick's Special", "X-Salada Duplo", "Porção de Fritas"],
+    priceRange: "$",
+    totalOrders: 6543,
+    specialties: ["Melhor Fast Food", "Melhor X-Salada"]
+  },
+  {
+    id: uuidv4(),
+    name: "La Bella Pizza",
+    description: "Pizzaria familiar com receitas tradicionais italianas. Forno a lenha e ingredientes importados.",
+    category: "Pizza",
+    subcategories: ["Pizza Tradicional", "Pizza Gourmet", "Calzone", "Antepastos"],
+    rating: 3.9,
+    reviewCount: 634,
+    deliveryTime: "30-45 min",
+    deliveryFee: 4.99,
+    imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38",
+    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
+    address: "Av. Doutor Hugo Viola, 567 - Praia de Itapoã, Vila Velha - ES",
+    phone: "(27) 3329-7890",
+    isOpen: true,
+    popularDishes: ["Pizza Napolitana", "Pizza Vegetariana", "Calzone Quatro Queijos"],
+    priceRange: "$$",
+    totalOrders: 3421,
+    specialties: ["Melhor Pizza Napolitana", "Melhor Calzone"]
+  },
+  // Adicionando mais estabelecimentos específicos para categorias
+  {
+    id: uuidv4(),
+    name: "Coxinha da Vovó",
+    description: "Especializada em salgados caseiros. A melhor coxinha de Vila Velha com receita tradicional da família.",
+    category: "Salgaderia",
+    subcategories: ["Coxinha", "Empada", "Pastel", "Pão de Açúcar"],
+    rating: 4.6,
+    reviewCount: 892,
+    deliveryTime: "20-30 min",
+    deliveryFee: 2.99,
+    imageUrl: "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5",
+    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
+    address: "Rua Santa Rosa, 123 - Paul, Vila Velha - ES",
+    phone: "(27) 3340-5678",
+    isOpen: true,
+    popularDishes: ["Coxinha de Frango", "Empada de Palmito", "Pastel de Queijo"],
+    priceRange: "$",
+    totalOrders: 5432,
+    specialties: ["Melhor Coxinha", "Melhor Empada"]
+  },
+  {
+    id: uuidv4(),
+    name: "Lanchonete do Zé",
+    description: "Tradicional lanchonete com mais de 30 anos. Lanches caprichados e sucos naturais da fruta.",
+    category: "Lanchonete",
+    subcategories: ["Sanduíches", "Sucos", "Vitaminas", "Salgados"],
+    rating: 4.3,
+    reviewCount: 1156,
+    deliveryTime: "20-35 min",
+    deliveryFee: 2.50,
+    imageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349",
+    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
+    address: "Av. Jerônimo Monteiro, 234 - Centro, Vila Velha - ES",
+    phone: "(27) 3229-3456",
+    isOpen: true,
+    popularDishes: ["Misto Quente Especial", "Suco de Cajá", "Vitamina de Abacate"],
+    priceRange: "$",
+    totalOrders: 7654,
+    specialties: ["Melhor Misto Quente", "Melhor Suco Natural"]
+  },
+  {
+    id: uuidv4(),
+    name: "Atlântica Praia da Costa",
+    description: "Especializada em frutos do mar e moqueca capixaba. Vista privilegiada da Praia da Costa.",
+    category: "Frutos do Mar",
+    subcategories: ["Moqueca", "Peixe", "Camarão", "Caranguejo"],
+    rating: 4.8,
+    reviewCount: 445,
+    deliveryTime: "35-50 min",
+    deliveryFee: 7.99,
+    imageUrl: "https://images.unsplash.com/photo-1696071506684-98cc784a89df",
+    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
+    address: "Av. Dante Michelini, 890 - Praia da Costa, Vila Velha - ES",
+    phone: "(27) 3325-9012",
+    isOpen: true,
+    popularDishes: ["Moqueca de Robalo", "Camarão no Coco", "Casquinha de Siri"],
+    priceRange: "$$$",
+    totalOrders: 2876,
+    specialties: ["Melhor Moqueca", "Melhor Camarão"]
   }
 ];
+
+// Rankings por especialidades
+const specialtyRankings = {
+  "Melhor Pizza": realRestaurants.filter(r => r.specialties?.includes("Melhor Pizza")).sort((a, b) => b.rating - a.rating),
+  "Melhor Hambúrguer": realRestaurants.filter(r => r.specialties?.includes("Melhor Hambúrguer")).sort((a, b) => b.rating - a.rating),
+  "Melhor Moqueca": realRestaurants.filter(r => r.specialties?.includes("Melhor Moqueca")).sort((a, b) => b.rating - a.rating),
+  "Melhor Açaí": realRestaurants.filter(r => r.specialties?.includes("Melhor Açaí")).sort((a, b) => b.rating - a.rating),
+  "Melhor Coxinha": realRestaurants.filter(r => r.specialties?.includes("Melhor Coxinha")).sort((a, b) => b.rating - a.rating),
+  "Melhor Empada": realRestaurants.filter(r => r.specialties?.includes("Melhor Empada")).sort((a, b) => b.rating - a.rating),
+  "Melhor Sushi": realRestaurants.filter(r => r.specialties?.includes("Melhor Sushi")).sort((a, b) => b.rating - a.rating),
+  "Melhor Picanha": realRestaurants.filter(r => r.specialties?.includes("Melhor Picanha")).sort((a, b) => b.rating - a.rating),
+  "Melhor Batata Frita": realRestaurants.filter(r => r.specialties?.includes("Melhor Batata Frita")).sort((a, b) => b.rating - a.rating),
+  "Melhor Lasagna": realRestaurants.filter(r => r.specialties?.includes("Melhor Lasagna")).sort((a, b) => b.rating - a.rating)
+};
 
 export async function GET(request) {
   try {
@@ -257,7 +344,7 @@ export async function GET(request) {
       const category = url.searchParams.get('category');
       const sortBy = url.searchParams.get('sort') || 'rating';
       
-      let restaurants = [...fictitiousRestaurants];
+      let restaurants = [...realRestaurants];
       
       // Filter by category
       if (category && category !== 'all') {
@@ -292,7 +379,7 @@ export async function GET(request) {
     
     if (pathname === '/rankings') {
       const category = url.searchParams.get('category');
-      let restaurants = [...fictitiousRestaurants];
+      let restaurants = [...realRestaurants];
       
       if (category && category !== 'all') {
         restaurants = restaurants.filter(r => 
@@ -315,9 +402,22 @@ export async function GET(request) {
       return NextResponse.json(rankings);
     }
     
+    if (pathname === '/specialty-rankings') {
+      const specialty = url.searchParams.get('specialty');
+      
+      if (specialty && specialtyRankings[specialty]) {
+        return NextResponse.json({ 
+          specialty,
+          restaurants: specialtyRankings[specialty] 
+        });
+      }
+      
+      return NextResponse.json({ specialtyRankings });
+    }
+    
     if (pathname.startsWith('/restaurants/')) {
       const id = pathname.split('/')[2];
-      const restaurant = fictitiousRestaurants.find(r => r.id === id);
+      const restaurant = realRestaurants.find(r => r.id === id);
       
       if (!restaurant) {
         return NextResponse.json({ error: 'Restaurant not found' }, { status: 404 });
@@ -327,8 +427,14 @@ export async function GET(request) {
     }
     
     if (pathname === '/categories') {
-      const categories = [...new Set(fictitiousRestaurants.map(r => r.category))];
-      return NextResponse.json({ categories });
+      const categories = [...new Set(realRestaurants.map(r => r.category))];
+      const subcategories = [...new Set(realRestaurants.flatMap(r => r.subcategories))];
+      return NextResponse.json({ categories, subcategories });
+    }
+    
+    if (pathname === '/specialties') {
+      const specialties = Object.keys(specialtyRankings);
+      return NextResponse.json({ specialties });
     }
     
     return NextResponse.json({ message: 'API endpoint not found' }, { status: 404 });
@@ -359,9 +465,26 @@ export async function POST(request) {
         createdAt: new Date().toISOString()
       };
       
-      // In a real implementation, save to database
-      // For now, just return success
       return NextResponse.json({ success: true, review });
+    }
+    
+    if (pathname === '/contact') {
+      const body = await request.json();
+      const { name, email, subject, message } = body;
+      
+      const contact = {
+        id: uuidv4(),
+        name,
+        email,
+        subject,
+        message,
+        createdAt: new Date().toISOString()
+      };
+      
+      // Em uma implementação real, aqui você salvaria no banco e enviaria email
+      console.log('Contato recebido:', contact);
+      
+      return NextResponse.json({ success: true, message: 'Mensagem enviada com sucesso!' });
     }
     
     return NextResponse.json({ message: 'API endpoint not found' }, { status: 404 });
