@@ -317,17 +317,19 @@ export default function RankingPage() {
                 <p className="text-gray-600">Tempo Médio</p>
               </div>
               
-              <div className="text-3xl font-bold text-green-500 mb-2">
-                R$ {(topRestaurants.reduce((acc, r) => acc + r.deliveryFee, 0) / topRestaurants.length).toFixed(2)}
+              <div className="text-center">
+                <div className="text-3xl font-bold text-green-500 mb-2">
+                  R$ {(topRestaurants.reduce((acc, r) => acc + r.deliveryFee, 0) / topRestaurants.length).toFixed(2)}
+                </div>
+                <p className="text-gray-600">Taxa Média</p>
               </div>
-              <p className="text-gray-600">Taxa Média</p>
-            </div>
-            
-            <div className="text-center">
-              <div className="text-3xl font-bold text-purple-500 mb-2">
-                {topRestaurants.reduce((acc, r) => acc + r.totalOrders, 0).toLocaleString()}
+              
+              <div className="text-center">
+                <div className="text-3xl font-bold text-purple-500 mb-2">
+                  {topRestaurants.reduce((acc, r) => acc + r.totalOrders, 0).toLocaleString()}
+                </div>
+                <p className="text-gray-600">Total de Pedidos</p>
               </div>
-              <p className="text-gray-600">Total de Pedidos</p>
             </div>
           )}
         </div>
