@@ -364,13 +364,16 @@ export default function RestaurantDetailPage({ params }) {
             {/* Action Button */}
             <div className="bg-white rounded-xl shadow-sm p-6">
               <a
-                href={`https://www.ifood.com.br/delivery/vila-velha-es/restaurante/${restaurant.name.toLowerCase().replace(/\s+/g, '-')}`}
+                href={restaurant.ifoodUrl || `https://www.ifood.com.br/delivery/vila-velha-es/restaurante/${restaurant.name.toLowerCase().replace(/\s+/g, '-')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-red-500 hover:bg-red-600 text-white py-3 px-6 rounded-lg font-semibold text-center block transition-colors"
+                className="w-full bg-red-500 hover:bg-red-600 text-white py-3 px-6 rounded-lg font-semibold text-center block transition-colors mb-3"
               >
-                Pedir no iFood
+                🛒 Pedir no iFood
               </a>
+              <p className="text-xs text-gray-500 text-center">
+                Link direto para o restaurante no iFood
+              </p>
             </div>
           </div>
         </div>
