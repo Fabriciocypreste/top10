@@ -386,6 +386,49 @@ export default function App() {
         </div>
       </section>
 
+      {/* Authenticity Section */}
+      <section className="bg-gradient-to-r from-indigo-50 to-purple-50 py-12">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="text-5xl mb-4">🍴</div>
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">
+              O Guia Real do iFood Vila Velha
+            </h2>
+            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+              Cansado de se decepcionar com avaliações falsas? <strong>Aqui você encontra a verdade sobre a comida.</strong> 
+              Recomendações honestas, sem maquiagem, baseadas em experiências reais de quem já passou pela frustração 
+              de pagar caro em algo que não vale a pena.
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+              <div className="bg-white p-6 rounded-lg shadow-sm border border-purple-100">
+                <div className="text-3xl mb-3">✔️</div>
+                <h3 className="font-bold mb-2">Sem Ciladas</h3>
+                <p className="text-gray-600 text-sm">Evite gastar dinheiro em pratos que não valem a pena</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg shadow-sm border border-purple-100">
+                <div className="text-3xl mb-3">👥</div>
+                <h3 className="font-bold mb-2">Comunidade Real</h3>
+                <p className="text-gray-600 text-sm">Avaliações de pessoas como você, que amam comer bem</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg shadow-sm border border-purple-100">
+                <div className="text-3xl mb-3">🏆</div>
+                <h3 className="font-bold mb-2">Só o Que É Bom</h3>
+                <p className="text-gray-600 text-sm">Valorizamos quem faz comida boa de verdade</p>
+              </div>
+            </div>
+            
+            <div className="mt-8 p-4 bg-white rounded-lg border-2 border-indigo-200">
+              <p className="text-indigo-600 font-semibold">
+                👉 Se você já se decepcionou no iFood, aqui é o lugar certo para não passar raiva de novo!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Stats Section */}
       <section className="bg-white py-12">
         <div className="container mx-auto px-4">
