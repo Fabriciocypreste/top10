@@ -648,12 +648,14 @@ class TopiFoodVVBackendTester:
             self.log_test("Invalid endpoint handling", False, f"Request failed: {str(e)}")
     
     def run_all_tests(self):
-        """Run all backend tests"""
-        print("🚀 Starting Top iFood Vila Velha Backend API Tests")
+        """Run all backend tests for expanded Top iFood Vila Velha platform"""
+        print("🚀 Starting Top iFood Vila Velha Backend API Tests - EXPANDED VERSION")
         print(f"🌐 Testing against: {API_BASE}")
-        print("=" * 60)
+        print("🏪 Testing 15 REAL restaurants from Vila Velha, ES")
+        print("=" * 70)
         
         # Core functionality tests
+        print("\n📋 CORE RESTAURANT ENDPOINTS:")
         self.test_get_all_restaurants()
         self.test_filter_by_category()
         self.test_sort_by_rating()
@@ -662,32 +664,46 @@ class TopiFoodVVBackendTester:
         self.test_sort_by_orders()
         
         # Rankings tests
+        print("\n🏆 RANKING ENDPOINTS:")
         self.test_get_rankings()
         self.test_rankings_filtered_by_category()
         
         # Restaurant details tests
+        print("\n🔍 RESTAURANT DETAILS:")
         self.test_get_restaurant_details()
         self.test_get_restaurant_not_found()
         
-        # Categories test
+        # Categories and specialties tests
+        print("\n📂 CATEGORIES & SPECIALTIES:")
         self.test_get_categories()
+        self.test_get_specialties()
         
-        # Review system test
+        # NEW: Specialty rankings tests
+        print("\n⭐ SPECIALTY RANKINGS:")
+        self.test_get_specialty_rankings_all()
+        self.test_get_specialty_ranking_pizza()
+        self.test_get_specialty_ranking_hamburger()
+        self.test_get_specialty_ranking_moqueca()
+        
+        # Review and contact system tests
+        print("\n💬 INTERACTION ENDPOINTS:")
         self.test_post_review()
+        self.test_post_contact_form()
         
         # Error handling test
+        print("\n🚨 ERROR HANDLING:")
         self.test_invalid_endpoint()
         
         # Print summary
-        print("=" * 60)
-        print(f"📊 TEST SUMMARY")
+        print("=" * 70)
+        print(f"📊 COMPREHENSIVE TEST SUMMARY")
         print(f"Total Tests: {self.total_tests}")
         print(f"Passed: {self.passed_tests}")
         print(f"Failed: {self.total_tests - self.passed_tests}")
         print(f"Success Rate: {(self.passed_tests/self.total_tests)*100:.1f}%")
         
         if self.passed_tests == self.total_tests:
-            print("🎉 ALL TESTS PASSED! Backend API is working correctly.")
+            print("🎉 ALL TESTS PASSED! Expanded Backend API with real Vila Velha restaurants is working correctly.")
             return True
         else:
             print("⚠️  Some tests failed. Check the details above.")
