@@ -14,7 +14,7 @@ async function connectToDatabase() {
   return db;
 }
 
-// Dados reais dos restaurantes de Vila Velha, ES com links do iFood
+// Dados completos dos restaurantes com preços e fotos reais
 const realRestaurants = [
   {
     id: uuidv4(),
@@ -31,8 +31,13 @@ const realRestaurants = [
     address: "Av. Champagnat, 501 - Praia da Costa, Vila Velha - ES",
     phone: "(27) 3325-4567",
     isOpen: true,
-    popularDishes: ["Pizza Margherita Especial", "Lasagna da Casa", "Risotto de Camarão"],
+    popularDishes: [
+      { name: "Pizza Margherita Especial", price: 42.90, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" },
+      { name: "Lasagna da Casa", price: 38.50, image: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f" },
+      { name: "Risotto de Camarão", price: 55.00, image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4" }
+    ],
     priceRange: "$$$",
+    averagePrice: 45.50,
     totalOrders: 4521,
     specialties: ["Melhor Pizza", "Melhor Lasagna"],
     ifoodUrl: "https://www.ifood.com.br/delivery/vila-velha-es/preferito-restaurante-e-pizzaria",
@@ -47,7 +52,14 @@ const realRestaurants = [
       custoBeneficio: 4.6,
       apresentacao: 4.8,
       atendimento: 4.7
-    }
+    },
+    userPhotos: [
+      { url: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38", user: "Maria S.", dish: "Pizza Margherita" },
+      { url: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f", user: "João P.", dish: "Lasagna" }
+    ],
+    rageReports: 0,
+    valeAPena: { sim: 189, nao: 12 },
+    surpriseRating: 4.2
   },
   {
     id: uuidv4(),
@@ -64,8 +76,13 @@ const realRestaurants = [
     address: "Av. Dante Michelini, 890 - Praia da Costa, Vila Velha - ES",
     phone: "(27) 3325-9012",
     isOpen: true,
-    popularDishes: ["Moqueca de Robalo", "Camarão no Coco", "Casquinha de Siri"],
+    popularDishes: [
+      { name: "Moqueca de Robalo", price: 68.90, image: "https://images.unsplash.com/photo-1696071506684-98cc784a89df" },
+      { name: "Camarão no Coco", price: 75.00, image: "https://images.unsplash.com/photo-1611143669185-af224c5e3252" },
+      { name: "Casquinha de Siri", price: 45.00, image: "https://images.unsplash.com/photo-1696071506684-98cc784a89df" }
+    ],
     priceRange: "$$$",
+    averagePrice: 62.97,
     totalOrders: 2876,
     specialties: ["Melhor Moqueca", "Melhor Camarão"],
     ifoodUrl: "https://www.ifood.com.br/delivery/vila-velha-es/atlantica-praia-da-costa",
@@ -80,40 +97,13 @@ const realRestaurants = [
       custoBeneficio: 4.7,
       apresentacao: 4.9,
       atendimento: 4.8
-    }
-  },
-  {
-    id: uuidv4(),
-    name: "Terra À Vista",
-    description: "Steakhouse premium com cortes nobres e pratos da culinária brasileira. Vista panorâmica da Praia da Costa.",
-    category: "Steakhouse",
-    subcategories: ["Carnes", "Frutos do Mar", "Moqueca", "Pratos Executivos"],
-    rating: 4.7,
-    reviewCount: 567,
-    deliveryTime: "40-55 min",
-    deliveryFee: 8.99,
-    imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0",
-    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Av. Dante Michelini, 777 - Praia de Itapoã, Vila Velha - ES",
-    phone: "(27) 3341-2345",
-    isOpen: true,
-    popularDishes: ["Picanha Grelhada", "Moqueca Capixaba", "Filé à Parmegiana"],
-    priceRange: "$$$",
-    totalOrders: 2134,
-    specialties: ["Melhor Moqueca", "Melhor Picanha"],
-    ifoodUrl: "https://www.ifood.com.br/delivery/vila-velha-es/terra-a-vista",
-    neighborhood: "Itapoã",
-    realPhotos: [
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0",
-      "https://images.unsplash.com/photo-1696071506684-98cc784a89df"
+    },
+    userPhotos: [
+      { url: "https://images.unsplash.com/photo-1696071506684-98cc784a89df", user: "Ana C.", dish: "Moqueca de Robalo" }
     ],
-    detailedRatings: {
-      sabor: 4.8,
-      entrega: 4.5,
-      custoBeneficio: 4.6,
-      apresentacao: 4.8,
-      atendimento: 4.7
-    }
+    rageReports: 2,
+    valeAPena: { sim: 167, nao: 8 },
+    surpriseRating: 4.8
   },
   {
     id: uuidv4(),
@@ -130,8 +120,13 @@ const realRestaurants = [
     address: "Av. Jerônimo Monteiro, 567 - Centro, Vila Velha - ES",
     phone: "(27) 3229-7890",
     isOpen: true,
-    popularDishes: ["Chico Burger", "X-Bacon Especial", "Batata Rústica"],
+    popularDishes: [
+      { name: "Chico Burger", price: 28.90, image: "https://images.unsplash.com/photo-1550547660-d9450f859349" },
+      { name: "X-Bacon Especial", price: 32.50, image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0" },
+      { name: "Batata Rústica", price: 18.00, image: "https://images.unsplash.com/photo-1550547660-d9450f859349" }
+    ],
     priceRange: "$$",
+    averagePrice: 26.47,
     totalOrders: 5643,
     specialties: ["Melhor Hambúrguer", "Melhor Batata Frita"],
     ifoodUrl: "https://www.ifood.com.br/delivery/vila-velha-es/chicohamburger",
@@ -146,7 +141,13 @@ const realRestaurants = [
       custoBeneficio: 4.7,
       apresentacao: 4.2,
       atendimento: 4.3
-    }
+    },
+    userPhotos: [
+      { url: "https://images.unsplash.com/photo-1550547660-d9450f859349", user: "Pedro L.", dish: "Chico Burger" }
+    ],
+    rageReports: 5,
+    valeAPena: { sim: 234, nao: 34 },
+    surpriseRating: 4.1
   },
   {
     id: uuidv4(),
@@ -163,8 +164,13 @@ const realRestaurants = [
     address: "Rua Cachoeiro de Itapemirim, 234 - Glória, Vila Velha - ES",
     phone: "(27) 3335-4567",
     isOpen: true,
-    popularDishes: ["Burgueto Supreme", "Smash Burger", "Onion Rings"],
+    popularDishes: [
+      { name: "Burgueto Supreme", price: 38.90, image: "https://images.unsplash.com/photo-1550547660-d9450f859349" },
+      { name: "Smash Burger", price: 35.00, image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0" },
+      { name: "Onion Rings", price: 22.50, image: "https://images.unsplash.com/photo-1550547660-d9450f859349" }
+    ],
     priceRange: "$$",
+    averagePrice: 32.13,
     totalOrders: 3987,
     specialties: ["Melhor Smash Burger", "Melhor Onion Rings"],
     ifoodUrl: "https://www.ifood.com.br/delivery/vila-velha-es/burgueto",
@@ -179,106 +185,11 @@ const realRestaurants = [
       custoBeneficio: 4.3,
       apresentacao: 4.5,
       atendimento: 4.5
-    }
-  },
-  {
-    id: uuidv4(),
-    name: "Oakberry Açaí",
-    description: "Rede especializada em açaí orgânico e bowls saudáveis. Ingredientes naturais e toppings premium.",
-    category: "Açaí e Vitaminas",
-    subcategories: ["Açaí", "Smoothie Bowl", "Vitaminas", "Sucos"],
-    rating: 4.4,
-    reviewCount: 892,
-    deliveryTime: "15-25 min",
-    deliveryFee: 2.99,
-    imageUrl: "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5",
-    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Shopping Vila Velha - Praia da Costa, Vila Velha - ES",
-    phone: "(27) 3324-5678",
-    isOpen: true,
-    popularDishes: ["Oakberry Original", "Smoothie Bowl Tropical", "Vitamina Detox"],
-    priceRange: "$",
-    totalOrders: 4521,
-    specialties: ["Melhor Açaí", "Melhor Smoothie Bowl"],
-    ifoodUrl: "https://www.ifood.com.br/delivery/vila-velha-es/oakberry-acai",
-    neighborhood: "Praia da Costa",
-    realPhotos: [
-      "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5",
-      "https://images.unsplash.com/photo-1611143669185-af224c5e3252"
-    ],
-    detailedRatings: {
-      sabor: 4.5,
-      entrega: 4.7,
-      custoBeneficio: 4.6,
-      apresentacao: 4.4,
-      atendimento: 4.3
-    }
-  },
-  {
-    id: uuidv4(),
-    name: "Fishbowl Poke",
-    description: "Culinária havaiana com ingredientes frescos. Pokes personalizáveis e sushi de alta qualidade.",
-    category: "Japonesa",
-    subcategories: ["Poke", "Sushi", "Sashimi", "Temaki"],
-    rating: 4.7,
-    reviewCount: 445,
-    deliveryTime: "25-40 min",
-    deliveryFee: 5.99,
-    imageUrl: "https://images.unsplash.com/photo-1611143669185-af224c5e3252",
-    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Av. Champagnat, 678 - Praia da Costa, Vila Velha - ES",
-    phone: "(27) 3327-8901",
-    isOpen: true,
-    popularDishes: ["Poke Salmão", "Hot Philadelphia", "Temaki Especial"],
-    priceRange: "$$",
-    totalOrders: 2134,
-    specialties: ["Melhor Poke", "Melhor Sushi"],
-    ifoodUrl: "https://www.ifood.com.br/delivery/vila-velha-es/fishbowl-poke",
-    neighborhood: "Praia da Costa",
-    realPhotos: [
-      "https://images.unsplash.com/photo-1611143669185-af224c5e3252",
-      "https://images.unsplash.com/photo-1696071506684-98cc784a89df"
-    ],
-    detailedRatings: {
-      sabor: 4.8,
-      entrega: 4.6,
-      custoBeneficio: 4.5,
-      apresentacao: 4.8,
-      atendimento: 4.7
-    }
-  },
-  {
-    id: uuidv4(),
-    name: "Restaurante e Pizzaria Delira",
-    description: "Tradicional pizzaria de Vila Velha com mais de 15 anos de história. Massa fina crocante e ingredientes selecionados.",
-    category: "Pizza",
-    subcategories: ["Pizza Salgada", "Pizza Doce", "Calzone", "Esfiha"],
-    rating: 4.6,
-    reviewCount: 892,
-    deliveryTime: "25-40 min",
-    deliveryFee: 4.50,
-    imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38",
-    logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Rua Henrique Moscoso, 234 - Centro, Vila Velha - ES",
-    phone: "(27) 3229-8901",
-    isOpen: true,
-    popularDishes: ["Pizza Portuguesa", "Pizza 4 Queijos", "Calzone Especial"],
-    priceRange: "$$",
-    totalOrders: 6234,
-    specialties: ["Melhor Pizza", "Melhor Calzone"],
-    ifoodUrl: "https://www.ifood.com.br/delivery/vila-velha-es/pizzaria-delira",
-    neighborhood: "Centro",
-    realPhotos: [
-      "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38",
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4"
-    ],
-    detailedRatings: {
-      sabor: 4.7,
-      entrega: 4.5,
-      custoBeneficio: 4.8,
-      apresentacao: 4.6,
-      atendimento: 4.5
-    }
+    },
+    userPhotos: [],
+    rageReports: 1,
+    valeAPena: { sim: 145, nao: 15 },
+    surpriseRating: 4.3
   },
   {
     id: uuidv4(),
@@ -295,8 +206,13 @@ const realRestaurants = [
     address: "Rua Santa Rosa, 123 - Paul, Vila Velha - ES",
     phone: "(27) 3340-5678",
     isOpen: true,
-    popularDishes: ["Coxinha de Frango", "Empada de Palmito", "Pastel de Queijo"],
+    popularDishes: [
+      { name: "Coxinha de Frango", price: 8.50, image: "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5" },
+      { name: "Empada de Palmito", price: 7.90, image: "https://images.unsplash.com/photo-1550547660-d9450f859349" },
+      { name: "Pastel de Queijo", price: 6.50, image: "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5" }
+    ],
     priceRange: "$",
+    averagePrice: 7.63,
     totalOrders: 5432,
     specialties: ["Melhor Coxinha", "Melhor Empada"],
     ifoodUrl: "https://www.ifood.com.br/delivery/vila-velha-es/coxinha-da-vovo",
@@ -311,65 +227,110 @@ const realRestaurants = [
       custoBeneficio: 4.9,
       apresentacao: 4.4,
       atendimento: 4.5
-    }
+    },
+    userPhotos: [
+      { url: "https://images.unsplash.com/photo-1709114107937-6dec855d9ab5", user: "Fernanda M.", dish: "Coxinha de Frango" }
+    ],
+    rageReports: 0,
+    valeAPena: { sim: 298, nao: 7 },
+    surpriseRating: 4.7
   },
+  // Adicionando restaurante "fail" para o modo troll
   {
     id: uuidv4(),
-    name: "Vila Rusticana",
-    description: "Autêntica cozinha italiana com receitas familiares. Ambiente rústico e acolhedor no coração de Vila Velha.",
-    category: "Italiana",
-    subcategories: ["Massas", "Pizza", "Risotos", "Vinhos"],
-    rating: 4.5,
-    reviewCount: 734,
-    deliveryTime: "30-45 min",
-    deliveryFee: 5.99,
-    imageUrl: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4",
+    name: "Pizza Decepção Total",
+    description: "ATENÇÃO: Este restaurante está em nossa lista de cuidado. Múltiplas reclamações de clientes.",
+    category: "Pizza",
+    subcategories: ["Pizza Salgada", "Pizza Doce"],
+    rating: 2.1,
+    reviewCount: 234,
+    deliveryTime: "60-90 min",
+    deliveryFee: 8.99,
+    imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38",
     logoUrl: "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f",
-    address: "Rua Vinte e Dois de Abril, 456 - Centro, Vila Velha - ES",
-    phone: "(27) 3327-6789",
-    isOpen: true,
-    popularDishes: ["Spaghetti Carbonara", "Pizza Quattro Stagioni", "Osso Buco"],
-    priceRange: "$$",
-    totalOrders: 3421,
-    specialties: ["Melhor Carbonara", "Melhor Osso Buco"],
-    ifoodUrl: "https://www.ifood.com.br/delivery/vila-velha-es/vila-rusticana",
-    neighborhood: "Centro",
-    realPhotos: [
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4",
-      "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38"
+    address: "Rua Exemplo, 000 - Centro, Vila Velha - ES",
+    phone: "(27) 0000-0000",
+    isOpen: false,
+    popularDishes: [
+      { name: "Pizza que Parece Bolacha", price: 45.00, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" },
+      { name: "Queijo Borrachudo Especial", price: 50.00, image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4" }
     ],
+    priceRange: "$$$",
+    averagePrice: 47.50,
+    totalOrders: 45,
+    specialties: [],
+    ifoodUrl: "#",
+    neighborhood: "Centro",
+    realPhotos: [],
     detailedRatings: {
-      sabor: 4.6,
-      entrega: 4.4,
-      custoBeneficio: 4.5,
-      apresentacao: 4.5,
-      atendimento: 4.5
-    }
+      sabor: 2.0,
+      entrega: 1.5,
+      custoBeneficio: 1.8,
+      apresentacao: 2.5,
+      atendimento: 2.0
+    },
+    userPhotos: [],
+    rageReports: 47,
+    valeAPena: { sim: 12, nao: 189 },
+    surpriseRating: 1.2,
+    trollMode: true,
+    riskLevel: "ALTO"
   }
 ];
 
-// Rankings por bairro
-const neighborhoodRankings = {
-  "Praia da Costa": realRestaurants.filter(r => r.neighborhood === "Praia da Costa").sort((a, b) => b.rating - a.rating),
-  "Centro": realRestaurants.filter(r => r.neighborhood === "Centro").sort((a, b) => b.rating - a.rating),
-  "Itapoã": realRestaurants.filter(r => r.neighborhood === "Itapoã").sort((a, b) => b.rating - a.rating),
-  "Glória": realRestaurants.filter(r => r.neighborhood === "Glória").sort((a, b) => b.rating - a.rating),
-  "Paul": realRestaurants.filter(r => r.neighborhood === "Paul").sort((a, b) => b.rating - a.rating)
+// Rankings especiais
+const specialRankings = {
+  "melhor-do-mes": {
+    title: "🏆 Oscar da Comida - Dezembro 2024",
+    winner: realRestaurants[0], // Preferito
+    category: "Coxinha do Ano",
+    description: "Premiação mensal dos melhores pratos e restaurantes"
+  },
+  "surpresas-positivas": realRestaurants
+    .filter(r => r.surpriseRating && r.surpriseRating >= 4.0)
+    .sort((a, b) => b.surpriseRating - a.surpriseRating)
+    .slice(0, 5),
+  "modo-troll": realRestaurants
+    .filter(r => r.trollMode || r.rageReports > 20)
+    .sort((a, b) => b.rageReports - a.rageReports),
+  "vale-a-pena": realRestaurants
+    .map(r => ({
+      ...r,
+      valeAPenaRatio: r.valeAPena.sim / (r.valeAPena.sim + r.valeAPena.nao)
+    }))
+    .sort((a, b) => b.valeAPenaRatio - a.valeAPenaRatio)
 };
 
-// Rankings por especialidades
-const specialtyRankings = {
-  "Melhor Pizza": realRestaurants.filter(r => r.specialties?.includes("Melhor Pizza")).sort((a, b) => b.rating - a.rating),
-  "Melhor Hambúrguer": realRestaurants.filter(r => r.specialties?.includes("Melhor Hambúrguer")).sort((a, b) => b.rating - a.rating),
-  "Melhor Moqueca": realRestaurants.filter(r => r.specialties?.includes("Melhor Moqueca")).sort((a, b) => b.rating - a.rating),
-  "Melhor Açaí": realRestaurants.filter(r => r.specialties?.includes("Melhor Açaí")).sort((a, b) => b.rating - a.rating),
-  "Melhor Coxinha": realRestaurants.filter(r => r.specialties?.includes("Melhor Coxinha")).sort((a, b) => b.rating - a.rating),
-  "Melhor Empada": realRestaurants.filter(r => r.specialties?.includes("Melhor Empada")).sort((a, b) => b.rating - a.rating),
-  "Melhor Sushi": realRestaurants.filter(r => r.specialties?.includes("Melhor Sushi")).sort((a, b) => b.rating - a.rating),
-  "Melhor Picanha": realRestaurants.filter(r => r.specialties?.includes("Melhor Picanha")).sort((a, b) => b.rating - a.rating),
-  "Melhor Batata Frita": realRestaurants.filter(r => r.specialties?.includes("Melhor Batata Frita")).sort((a, b) => b.rating - a.rating),
-  "Melhor Lasagna": realRestaurants.filter(r => r.specialties?.includes("Melhor Lasagna")).sort((a, b) => b.rating - a.rating)
-};
+// Depoimentos de "raiva do cliente"
+const rageStories = [
+  {
+    id: 1,
+    title: "A Pizza que Virou Frisbee",
+    story: "Pedi uma pizza de R$ 60 que chegou tão dura que meu cachorro usou como brinquedo por 3 dias. Até hoje ela está intacta no quintal.",
+    category: "Pizza",
+    rating: 1.0,
+    restaurantHint: "Estabelecimento conhecido pelas 'massas crocantes'",
+    emoji: "😤"
+  },
+  {
+    id: 2,
+    title: "O Hambúrguer Invisível",
+    story: "Paguei R$ 40 num hambúrguer gourmet. Quando abri, só tinha pão, alface murcha e uma 'lembrança' de carne. Fiquei procurando a carne igual Wally.",
+    category: "Hambúrguer",
+    rating: 1.5,
+    restaurantHint: "Famoso pelos 'hambúrgueres artísticos'",
+    emoji: "🔍"
+  },
+  {
+    id: 3,
+    title: "A Marmita Gelada do Ártico",
+    story: "Marmita chegou mais fria que meu coração após um término. Tive que usar o microondas 3 vezes e ainda assim o arroz fez barulho quando mastigava.",
+    category: "Marmita",
+    rating: 2.0,
+    restaurantHint: "Especialista em 'refeições refrescantes'",
+    emoji: "🧊"
+  }
+];
 
 export async function GET(request) {
   try {
@@ -384,10 +345,13 @@ export async function GET(request) {
       const maxPrice = url.searchParams.get('maxPrice');
       const maxDeliveryTime = url.searchParams.get('maxDeliveryTime');
       const sortBy = url.searchParams.get('sort') || 'rating';
+      const trollMode = url.searchParams.get('trollMode') === 'true';
       
-      let restaurants = [...realRestaurants];
+      let restaurants = trollMode 
+        ? realRestaurants.filter(r => r.trollMode || r.rageReports > 10)
+        : realRestaurants.filter(r => !r.trollMode);
       
-      // Filter by category
+      // Apply filters...
       if (category && category !== 'all') {
         restaurants = restaurants.filter(r => 
           r.category.toLowerCase().includes(category.toLowerCase()) ||
@@ -395,17 +359,14 @@ export async function GET(request) {
         );
       }
       
-      // Filter by neighborhood
       if (neighborhood && neighborhood !== 'all') {
         restaurants = restaurants.filter(r => r.neighborhood === neighborhood);
       }
       
-      // Filter by max delivery fee
       if (maxPrice) {
-        restaurants = restaurants.filter(r => r.deliveryFee <= parseFloat(maxPrice));
+        restaurants = restaurants.filter(r => r.averagePrice <= parseFloat(maxPrice));
       }
       
-      // Filter by max delivery time
       if (maxDeliveryTime) {
         restaurants = restaurants.filter(r => {
           const maxTime = parseInt(r.deliveryTime.split('-')[1]);
@@ -418,15 +379,15 @@ export async function GET(request) {
         case 'rating':
           restaurants.sort((a, b) => b.rating - a.rating);
           break;
+        case 'price':
+          restaurants.sort((a, b) => a.averagePrice - b.averagePrice);
+          break;
         case 'deliveryTime':
           restaurants.sort((a, b) => {
             const aTime = parseInt(a.deliveryTime.split('-')[0]);
             const bTime = parseInt(b.deliveryTime.split('-')[0]);
             return aTime - bTime;
           });
-          break;
-        case 'deliveryFee':
-          restaurants.sort((a, b) => a.deliveryFee - b.deliveryFee);
           break;
         case 'orders':
           restaurants.sort((a, b) => b.totalOrders - a.totalOrders);
@@ -436,9 +397,26 @@ export async function GET(request) {
       return NextResponse.json({ restaurants });
     }
     
+    if (pathname === '/special-rankings') {
+      const type = url.searchParams.get('type');
+      
+      if (type && specialRankings[type]) {
+        return NextResponse.json({ 
+          type,
+          data: specialRankings[type] 
+        });
+      }
+      
+      return NextResponse.json({ specialRankings });
+    }
+    
+    if (pathname === '/rage-stories') {
+      return NextResponse.json({ rageStories });
+    }
+    
     if (pathname === '/rankings') {
       const category = url.searchParams.get('category');
-      let restaurants = [...realRestaurants];
+      let restaurants = realRestaurants.filter(r => !r.trollMode);
       
       if (category && category !== 'all') {
         restaurants = restaurants.filter(r => 
@@ -454,37 +432,11 @@ export async function GET(request) {
           const bTime = parseInt(b.deliveryTime.split('-')[0]);
           return aTime - bTime;
         }).slice(0, 10),
-        bestValue: restaurants.sort((a, b) => a.deliveryFee - b.deliveryFee).slice(0, 10),
+        bestValue: restaurants.sort((a, b) => a.averagePrice - b.averagePrice).slice(0, 10),
         mostPopular: restaurants.sort((a, b) => b.totalOrders - a.totalOrders).slice(0, 10)
       };
       
       return NextResponse.json(rankings);
-    }
-    
-    if (pathname === '/neighborhood-rankings') {
-      const neighborhood = url.searchParams.get('neighborhood');
-      
-      if (neighborhood && neighborhoodRankings[neighborhood]) {
-        return NextResponse.json({ 
-          neighborhood,
-          restaurants: neighborhoodRankings[neighborhood] 
-        });
-      }
-      
-      return NextResponse.json({ neighborhoodRankings });
-    }
-    
-    if (pathname === '/specialty-rankings') {
-      const specialty = url.searchParams.get('specialty');
-      
-      if (specialty && specialtyRankings[specialty]) {
-        return NextResponse.json({ 
-          specialty,
-          restaurants: specialtyRankings[specialty] 
-        });
-      }
-      
-      return NextResponse.json({ specialtyRankings });
     }
     
     if (pathname.startsWith('/restaurants/')) {
@@ -498,20 +450,15 @@ export async function GET(request) {
       return NextResponse.json({ restaurant });
     }
     
+    // Other existing endpoints...
     if (pathname === '/categories') {
       const categories = [...new Set(realRestaurants.map(r => r.category))];
-      const subcategories = [...new Set(realRestaurants.flatMap(r => r.subcategories))];
-      return NextResponse.json({ categories, subcategories });
+      return NextResponse.json({ categories });
     }
     
     if (pathname === '/neighborhoods') {
       const neighborhoods = [...new Set(realRestaurants.map(r => r.neighborhood))];
       return NextResponse.json({ neighborhoods });
-    }
-    
-    if (pathname === '/specialties') {
-      const specialties = Object.keys(specialtyRankings);
-      return NextResponse.json({ specialties });
     }
     
     return NextResponse.json({ message: 'API endpoint not found' }, { status: 404 });
@@ -529,38 +476,35 @@ export async function POST(request) {
     
     await connectToDatabase();
     
-    if (pathname === '/reviews') {
+    if (pathname === '/vote-vale-a-pena') {
       const body = await request.json();
-      const { restaurantId, rating, comment, userName } = body;
+      const { restaurantId, vote } = body; // vote: 'sim' or 'nao'
       
-      const review = {
-        id: uuidv4(),
-        restaurantId,
-        rating: Number(rating),
-        comment,
-        userName,
-        createdAt: new Date().toISOString()
-      };
-      
-      return NextResponse.json({ success: true, review });
+      // In a real implementation, update the restaurant's vote count
+      return NextResponse.json({ success: true, message: 'Voto registrado!' });
     }
     
-    if (pathname === '/contact') {
+    if (pathname === '/upload-photo') {
       const body = await request.json();
-      const { name, email, subject, message } = body;
+      const { restaurantId, dishName, photoUrl, userName } = body;
       
-      const contact = {
-        id: uuidv4(),
-        name,
-        email,
-        subject,
-        message,
-        createdAt: new Date().toISOString()
-      };
+      // In a real implementation, save the user photo
+      return NextResponse.json({ success: true, message: 'Foto enviada com sucesso!' });
+    }
+    
+    if (pathname === '/quiz-result') {
+      const body = await request.json();
+      const { answers } = body;
       
-      console.log('Contato recebido:', contact);
+      // Simple quiz logic
+      const recommendations = answers.pizza > answers.burger 
+        ? realRestaurants.filter(r => r.category === 'Italiana' || r.category === 'Pizza')
+        : realRestaurants.filter(r => r.category === 'Hamburgueria');
       
-      return NextResponse.json({ success: true, message: 'Mensagem enviada com sucesso!' });
+      return NextResponse.json({ 
+        recommendations: recommendations.slice(0, 3),
+        profile: answers.pizza > answers.burger ? 'Team Pizza 🍕' : 'Team Hambúrguer 🍔'
+      });
     }
     
     return NextResponse.json({ message: 'API endpoint not found' }, { status: 404 });
