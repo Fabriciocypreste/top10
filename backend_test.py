@@ -9,8 +9,8 @@ import json
 import sys
 from typing import Dict, List, Any
 
-# Get base URL from environment
-BASE_URL = "https://bestfoodvila.preview.emergentagent.com"
+# Get base URL from environment - using localhost for testing
+BASE_URL = "http://localhost:3000"
 API_BASE = f"{BASE_URL}/api"
 
 class TopiFoodVVBackendTester:
