@@ -323,10 +323,12 @@ export default function App() {
             <nav className="hidden md:flex items-center gap-6">
               <Link href="/restaurants" className="text-gray-600 hover:text-gray-800">🍽️ Restaurantes</Link>
               <Link href="/specialties" className="text-gray-600 hover:text-gray-800">🏆 Especialidades</Link>
+              <Link href="/bairros" className="text-gray-600 hover:text-gray-800">🗺️ Bairros</Link>
               <Link href="/ranking" className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">📊 Top 10</Link>
+              <Link href="/fotos-reais" className="text-gray-600 hover:text-gray-800">📷 Fotos Reais</Link>
               <Link href="/blog" className="text-gray-600 hover:text-gray-800">📰 Blog</Link>
-              <Link href="/eventos" className="text-gray-600 hover:text-gray-800">🎉 Eventos</Link>
-              <Link href="/about" className="text-gray-600 hover:text-gray-800">ℹ️ Sobre</Link>
+              <Link href="/como-funciona" className="text-gray-600 hover:text-gray-800">🔍 Como Funciona</Link>
+              <Link href="/minha-jornada" className="text-gray-600 hover:text-gray-800">❤️ Jornada</Link>
               <Link href="/contact" className="text-gray-600 hover:text-gray-800">📞 Contato</Link>
             </nav>
           </div>
