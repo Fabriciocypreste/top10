@@ -461,6 +461,27 @@ export async function GET(request) {
       return NextResponse.json({ neighborhoods });
     }
     
+    if (pathname === '/specialties') {
+      const allSpecialties = realRestaurants
+        .flatMap(r => r.specialties)
+        .filter(s => s && s.length > 0);
+      
+      const specialtyCategories = [
+        { name: "Melhor Pizza", restaurants: realRestaurants.filter(r => r.specialties.includes("Melhor Pizza")) },
+        { name: "Melhor Hambúrguer", restaurants: realRestaurants.filter(r => r.specialties.includes("Melhor Hambúrguer")) },
+        { name: "Melhor Coxinha", restaurants: realRestaurants.filter(r => r.specialties.includes("Melhor Coxinha")) },
+        { name: "Melhor Moqueca", restaurants: realRestaurants.filter(r => r.specialties.includes("Melhor Moqueca")) },
+        { name: "Melhor Camarão", restaurants: realRestaurants.filter(r => r.specialties.includes("Melhor Camarão")) },
+        { name: "Melhor Lasagna", restaurants: realRestaurants.filter(r => r.specialties.includes("Melhor Lasagna")) },
+        { name: "Melhor Batata Frita", restaurants: realRestaurants.filter(r => r.specialties.includes("Melhor Batata Frita")) },
+        { name: "Melhor Empada", restaurants: realRestaurants.filter(r => r.specialties.includes("Melhor Empada")) },
+        { name: "Melhor Smash Burger", restaurants: realRestaurants.filter(r => r.specialties.includes("Melhor Smash Burger")) },
+        { name: "Melhor Onion Rings", restaurants: realRestaurants.filter(r => r.specialties.includes("Melhor Onion Rings")) }
+      ].filter(category => category.restaurants.length > 0);
+      
+      return NextResponse.json({ specialties: specialtyCategories });
+    }
+    
     return NextResponse.json({ message: 'API endpoint not found' }, { status: 404 });
     
   } catch (error) {
