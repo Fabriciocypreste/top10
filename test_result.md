@@ -116,6 +116,9 @@ backend:
         - working: true
           agent: "main"
           comment: "Implementada API de login com validação de credenciais para admin e colaborador. Usuários demo: admin/admin123 e colaborador/colab123"
+        - working: true
+          agent: "testing"
+          comment: "✅ AUTHENTICATION API FULLY TESTED: All login scenarios working correctly - valid admin/collaborator credentials return proper tokens and user data, invalid credentials properly rejected with 401/400 status codes, GET method correctly returns 405. Authentication system is robust and secure."
 
   - task: "Backend de dados mockados para CMS"
     implemented: true
@@ -128,6 +131,18 @@ backend:
         - working: true
           agent: "main"
           comment: "Dados mockados implementados para demonstração: usuários, avaliações, fotos, relatórios, configurações"
+
+  - task: "APIs existentes - Verificação de regressões"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ ALL EXISTING APIs VERIFIED: No regressions detected. GET /api/restaurants (5 restaurants), GET /api/rankings (all categories), GET /api/specialties (10 categories), GET /api/categories (5 categories), GET /api/special-rankings all working perfectly. System maintains full backward compatibility."
 
 frontend:
   - task: "Página de login do CMS - /admin"
