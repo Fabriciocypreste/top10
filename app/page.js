@@ -795,6 +795,7 @@ export default function App() {
                 <li><Link href="/minha-jornada" className="hover:text-white">❤️ Minha História</Link></li>
                 <li><Link href="/como-funciona" className="hover:text-white">🔍 Como Funciona</Link></li>
                 <li><Link href="/contact" className="hover:text-white">💬 Fale Conosco</Link></li>
+                <li><Link href="/admin" className="hover:text-yellow-400 text-yellow-300">🔐 Admin</Link></li>
                 <li className="text-xs text-gray-500 mt-4">
                   💪 Mudando o jogo do delivery<br/>
                   🎯 95% de precisão nos rankings<br/>
