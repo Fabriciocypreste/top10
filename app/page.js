@@ -141,10 +141,10 @@ export default function App() {
       
       <div className="text-center mt-6">
         <Link 
-          href={`/ranking?type=${title.toLowerCase().replace(/\s+/g, '-')}&category=${selectedCategory}`}
-          className="inline-flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 px-6 py-3 rounded-lg transition-colors"
+          href="/ranking"
+          className="inline-flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
         >
-          Ver ranking completo
+          Ver Top 10 Completo
           <TrendingUp className="h-4 w-4" />
         </Link>
       </div>
@@ -169,6 +169,7 @@ export default function App() {
             <nav className="hidden md:flex items-center gap-6">
               <Link href="/restaurants" className="text-gray-600 hover:text-gray-800">Restaurantes</Link>
               <Link href="/specialties" className="text-gray-600 hover:text-gray-800">Especialidades</Link>
+              <Link href="/ranking" className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">Top 10</Link>
               <Link href="/about" className="text-gray-600 hover:text-gray-800">Quem Somos</Link>
               <Link href="/contact" className="text-gray-600 hover:text-gray-800">Contato</Link>
             </nav>
@@ -188,7 +189,7 @@ export default function App() {
             <p className="text-xl mb-8 text-red-100">
               Rankings atualizados diariamente com base em avaliações reais, tempo de entrega e popularidade
             </p>
-            <div className="flex flex-wrap justify-center gap-4 text-sm">
+            <div className="flex flex-wrap justify-center gap-4 text-sm mb-8">
               <div className="bg-white bg-opacity-20 px-4 py-2 rounded-full">
                 ⭐ +{rankings.topRated.length} restaurantes avaliados
               </div>
@@ -199,6 +200,13 @@ export default function App() {
                 🏆 Rankings atualizados diariamente
               </div>
             </div>
+            <Link 
+              href="/ranking"
+              className="inline-flex items-center gap-3 bg-yellow-500 hover:bg-yellow-600 text-gray-900 px-8 py-4 rounded-lg font-bold text-lg transition-colors"
+            >
+              <Trophy className="h-6 w-6" />
+              Ver Top 10 Oficial
+            </Link>
           </div>
         </div>
       </section>
@@ -305,6 +313,12 @@ export default function App() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
+              href="/ranking"
+              className="bg-yellow-500 hover:bg-yellow-600 text-gray-900 px-8 py-3 rounded-lg font-semibold transition-colors"
+            >
+              Ver Top 10 Completo
+            </Link>
+            <Link 
               href="/restaurants"
               className="bg-white text-red-500 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold transition-colors"
             >
@@ -344,7 +358,7 @@ export default function App() {
             <div>
               <h4 className="font-semibold mb-4">Rankings</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><Link href="/ranking?type=top-rated" className="hover:text-white">Mais Bem Avaliados</Link></li>
+                <li><Link href="/ranking" className="hover:text-white">Top 10 Oficial</Link></li>
                 <li><Link href="/ranking?type=fastest" className="hover:text-white">Entrega Mais Rápida</Link></li>
                 <li><Link href="/ranking?type=best-value" className="hover:text-white">Melhor Custo-Benefício</Link></li>
                 <li><Link href="/ranking?type=popular" className="hover:text-white">Mais Populares</Link></li>
